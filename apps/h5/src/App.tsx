@@ -75,6 +75,8 @@ import PvSchedulesPage from '@/pages/panter-vision/entries/pv-schedules/PvSchedu
 import PvDollsPage from '@/pages/panter-vision/entries/pv-dolls/PvDollsPage';
 import PvAlbumsPage from '@/pages/panter-vision/entries/pv-albums/PvAlbumsPage';
 import PvJarPage from '@/pages/panter-vision/entries/pv-jar/PvJarPage';
+import PvWorksPage from '@/pages/panter-vision/entries/pv-works/PvWorksPage';
+import PvSetlistPage from '@/pages/panter-vision/entries/pv-setlist/PvSetlistPage';
 import PvHelioLayout from '@/pages/panter-vision/entries/pv-variety/PvHelioLayout';
 import PvHelioPage from '@/pages/panter-vision/entries/pv-variety/PvHelioPage';
 import CubePage from '@/pages/cube/CubePage';
@@ -87,6 +89,8 @@ import ExperimentPage from '@/pages/experiment/ExperimentPage';
 import CapslockPage from '@/pages/capslock/CapslockPage';
 import WorksPage from '@/pages/works/WorksPage';
 import UnveilPage from '@/pages/unveil/UnveilPage';
+import YaaraPortfolioPage from '@/pages/yaara-portfolio/YaaraPortfolioPage';
+import { YaaraBaseProvider } from '@/pages/yaara-portfolio/YaaraBaseContext';
 
 const HAOQI_PROJECT_SLUGS = [
   'reunimos',
@@ -120,6 +124,8 @@ export default function App() {
       <Route path="/pv/dolls" element={<PvDollsPage />} />
       <Route path="/pv/albums" element={<PvAlbumsPage />} />
       <Route path="/pv/jar" element={<PvJarPage />} />
+      <Route path="/pv/works" element={<PvWorksPage />} />
+      <Route path="/pv/setlist" element={<PvSetlistPage />} />
       <Route path="/pv/variety" element={<PvHelioLayout />}>
         <Route index element={<PvHelioPage />} />
         <Route path=":slug" element={<PvHelioPage />} />
@@ -134,6 +140,22 @@ export default function App() {
         <Route path="/capslock" element={<CapslockPage />} />
         <Route path="/works" element={<WorksPage />} />
         <Route path="/unveil" element={<UnveilPage />} />
+        <Route
+          path="/yaara-portfolio/*"
+          element={
+            <YaaraBaseProvider base="/yaara-portfolio">
+              <YaaraPortfolioPage />
+            </YaaraBaseProvider>
+          }
+        />
+        <Route
+          path="/home-page/*"
+          element={
+            <YaaraBaseProvider base="/home-page">
+              <YaaraPortfolioPage />
+            </YaaraBaseProvider>
+          }
+        />
       <Route path="/people" element={<PeoplePage />} />
       <Route element={<NewNewLayout />}>
         <Route path="/dolls" element={<DollsPage />} />

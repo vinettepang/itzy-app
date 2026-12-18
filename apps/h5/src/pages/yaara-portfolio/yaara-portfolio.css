@@ -1,0 +1,911 @@
+@font-face {
+  font-family: 'YI Montreal';
+  src: url('https://static.wixstatic.com/ufonts/bf7db0_73e1a5d79ffd44919dfe6467d818d584/woff2/file.woff2') format('woff2'),
+    url('https://static.wixstatic.com/ufonts/bf7db0_73e1a5d79ffd44919dfe6467d818d584/woff/file.woff') format('woff');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'YI Montreal Medium';
+  src: url('https://static.wixstatic.com/ufonts/7b61bf_43ade9e0d52e4b588096403ae44373c4/woff2/file.woff2') format('woff2'),
+    url('https://static.wixstatic.com/ufonts/7b61bf_43ade9e0d52e4b588096403ae44373c4/woff/file.woff') format('woff');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'YI Century Italic';
+  src: url('https://static.wixstatic.com/ufonts/f95939_98cdc76dfe224dd880a5695d82dcccd8/woff2/file.woff2') format('woff2'),
+    url('https://static.wixstatic.com/ufonts/f95939_98cdc76dfe224dd880a5695d82dcccd8/woff/file.woff') format('woff');
+  font-display: swap;
+}
+
+.yi-root {
+  --vx: calc(100vw / 1440);
+  --vy: calc(100vh / 900);
+  --col: calc(1167 * var(--vx));
+  --dim: #c7c7c7;
+  --f-reg: 'YI Montreal', 'Helvetica Neue', Arial, sans-serif;
+  --f-med: 'YI Montreal Medium', 'Helvetica Neue', Arial, sans-serif;
+  --f-it: 'YI Century Italic', 'Times New Roman', serif;
+
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #e0e0e0;
+  color: #000;
+  font-family: var(--f-med);
+  font-size: 15px;
+  line-height: 1.3;
+  -webkit-font-smoothing: antialiased;
+}
+
+.yi-root *,
+.yi-root *::before,
+.yi-root *::after {
+  box-sizing: border-box;
+}
+
+.yi-root p,
+.yi-root h1,
+.yi-root figure {
+  margin: 0;
+}
+
+.yi-root a,
+.yi-root a:not(.default-link) {
+  color: inherit;
+  text-decoration: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+}
+
+.yi-root .yi-contact a,
+.yi-root .yi-bobo-copy a {
+  display: inline;
+}
+
+.yi-root em {
+  font-family: var(--f-it);
+  font-style: normal;
+}
+
+.yi-root u {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+.yi-stage {
+  position: absolute;
+  inset: 0;
+  transition: filter 0.35s ease, opacity 0.35s ease;
+}
+
+/* ---------- 公共框架 ---------- */
+
+.yi-head {
+  position: absolute;
+  top: 15px;
+  left: calc(60 * var(--vx));
+  z-index: 30;
+  display: flex;
+  gap: max(100 * var(--vx) - 80px, 12px);
+  transition: filter 0.35s ease, opacity 0.35s ease;
+}
+
+.yi-root .yi-head__brand {
+  width: 80px;
+  white-space: nowrap;
+}
+
+.yi-head__tag {
+  white-space: nowrap;
+}
+
+.yi-nav {
+  position: absolute;
+  top: 15px;
+  left: calc(1148 * var(--vx));
+  right: calc(60 * var(--vx));
+  z-index: 60;
+  display: flex;
+  justify-content: space-between;
+}
+
+.yi-root .yi-nav__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.yi-nav__link.is-on {
+  font-family: var(--f-it);
+}
+
+.yi-nav__about {
+  margin-left: auto;
+}
+
+.yi-contact {
+  position: absolute;
+  left: var(--col);
+  bottom: 15px;
+  z-index: 60;
+}
+
+.yi-root .yi-contact a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+/* ---------- 右侧项目列表 ---------- */
+
+.yi-list {
+  position: absolute;
+  top: calc(267 * var(--vy));
+  left: var(--col);
+  z-index: 20;
+  width: max(198 * var(--vx), 180px);
+  height: calc(560 * var(--vy));
+}
+
+.yi-list__rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: #000;
+}
+
+.yi-root .yi-list__item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc((45 + var(--i) * 84.2) * var(--vy));
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-family: var(--f-med);
+  transition: color 0.25s ease;
+}
+
+.yi-list__title {
+  grid-column: 1;
+}
+
+.yi-list__kind {
+  grid-column: 1;
+  font-family: var(--f-reg);
+}
+
+.yi-list__no {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.yi-root .yi-list__item.is-dim {
+  color: var(--dim);
+}
+
+.yi-list__item.is-focus .yi-list__no,
+.yi-list__item.is-current .yi-list__no,
+.yi-list__item.is-current .yi-list__title,
+.yi-list__item.is-current .yi-list__kind {
+  font-family: var(--f-it);
+}
+
+/* ---------- 首页 ---------- */
+
+.yi-root .yi-itzy-glass--wordmark.uicom-panter-vision {
+  position: absolute;
+  left: calc(27 * var(--vx));
+  top: calc(187 * var(--vy));
+  width: calc(171 * var(--vx));
+  height: calc(585 * var(--vy));
+  min-height: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  background: #e0e0e0;
+}
+
+.yi-root .yi-itzy-glass--wordmark .uicom-panter-vision__stage {
+  background: #e0e0e0;
+}
+
+/* /home-page：项目列表在左，玻璃字横排置顶居中 */
+.yi-root--itzy-home .yi-list {
+  left: calc(27 * var(--vx));
+  top: calc(248 * var(--vy));
+  width: max(210 * var(--vx), 188px);
+}
+
+.yi-root--itzy-home .yi-itzy-glass--wordmark.yi-itzy-glass--crest.uicom-panter-vision {
+  left: 50%;
+  top: calc(64 * var(--vy));
+  transform: translateX(-50%);
+  width: min(calc(480 * var(--vx)), 46vw);
+  height: calc(100 * var(--vy));
+  max-height: 120px;
+  min-height: 72px;
+  z-index: 25;
+}
+
+@media (min-width: 761px) {
+  .yi-root--itzy-home .yi-gallery {
+    transform: translateX(calc(144 * var(--vx)));
+  }
+}
+
+.yi-wordmark {
+  position: absolute;
+  left: calc(27 * var(--vx));
+  top: calc(187 * var(--vy));
+  height: calc(585 * var(--vy));
+  width: auto;
+  z-index: 5;
+  fill: #000;
+}
+
+.yi-root .yi-thumb {
+  position: absolute;
+  left: calc(var(--x) * var(--vx));
+  top: calc(var(--y) * var(--vy));
+  width: calc(var(--w) * var(--vx));
+  height: calc(var(--h) * var(--vx));
+}
+
+.yi-thumb__label {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--lx) * var(--vx));
+  top: calc(var(--ly) * var(--vy));
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.yi-thumb__title {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.yi-thumb__media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  filter: blur(20px);
+  transition: filter 0.2s;
+}
+
+.yi-thumb__media img,
+.yi-thumb__media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yi-thumb.is-on .yi-thumb__media {
+  filter: none;
+}
+
+.yi-thumb__media--itzy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e0e0e0;
+}
+
+.yi-thumb__media--itzy img {
+  width: auto;
+  height: auto;
+  max-width: 78%;
+  max-height: 78%;
+  object-fit: contain;
+}
+
+.yi-thumb__media--logo img {
+  max-width: 62%;
+  filter: none;
+}
+
+.yi-thumb__media--poster img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+.yi-list__no--heart,
+.yi-thumb__no--heart {
+  display: inline-flex;
+  align-items: center;
+  color: #e0485c;
+}
+
+.yi-list__no--heart svg {
+  width: 22px;
+  height: 19px;
+}
+
+.yi-thumb__no--heart svg {
+  width: 18px;
+  height: 16px;
+}
+
+.yi-thumb__media--heart .yi-itzy-heart {
+  width: 56%;
+  height: auto;
+  color: #e0485c;
+}
+
+.yi-thumb--itzy-menu.is-on .yi-thumb__media--itzy {
+  filter: none;
+}
+
+.yi-thumb.is-on .yi-thumb__title {
+  opacity: 1;
+}
+
+.yi-thumb.is-on .yi-thumb__no {
+  font-family: var(--f-it);
+}
+
+.yi-bobo-copy {
+  position: absolute;
+  left: calc(60 * var(--vx));
+  bottom: 38px;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+}
+
+.yi-bobo-copy__text {
+  width: calc(264 * var(--vx));
+  min-width: 205px;
+  font-family: var(--f-reg);
+  white-space: nowrap;
+}
+
+.yi-bobo-copy__trigger {
+  margin-bottom: -26px;
+  font-family: var(--f-it);
+  font-size: 30px;
+  line-height: 42px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.yi-root--itzy-home .yi-bobo-copy--trigger-only .yi-bobo-copy__trigger {
+  margin-bottom: 0;
+}
+
+/* très_bobo 悬停�?*/
+.yi-bobo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  animation: yi-fade 0.25s ease both;
+}
+
+.yi-bobo__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.yi-bobo__shot {
+  position: absolute;
+  left: calc(var(--x) * var(--vx));
+  top: calc(var(--y) * var(--vy));
+  width: calc(var(--w) * var(--vx));
+}
+
+.yi-bobo__shot img {
+  display: block;
+  width: 100%;
+  height: calc(var(--h) * var(--vx));
+  object-fit: cover;
+}
+
+.yi-bobo__shot figcaption {
+  display: grid;
+  grid-template-columns: 52% 1fr;
+  margin-top: 6px;
+}
+
+.yi-bobo__shot small {
+  display: block;
+  font-family: var(--f-reg);
+  font-size: 9.75px;
+  line-height: 12.7px;
+}
+
+.yi-root.is-bobo .yi-gallery,
+.yi-root.is-bobo .yi-list,
+.yi-root.is-bobo .yi-nav {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- About 浮层 ---------- */
+
+.yi-root.is-about .yi-stage,
+.yi-root.is-about .yi-head {
+  filter: blur(16px);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.yi-root.is-about .yi-head {
+  opacity: 0;
+}
+
+.yi-root.is-about .yi-nav__play {
+  visibility: hidden;
+}
+
+.yi-about {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  cursor: pointer;
+  animation: yi-fade 0.3s ease both;
+}
+
+.yi-about__bio {
+  position: absolute;
+  top: 15px;
+  left: calc(60 * var(--vx));
+  display: flex;
+  flex-direction: column;
+  gap: 19.5px;
+  font-family: var(--f-reg);
+  white-space: pre-line;
+  cursor: auto;
+}
+
+.yi-about__tag {
+  position: absolute;
+  left: calc(var(--x) * var(--vx));
+  top: calc(var(--y) * var(--vy));
+  font-family: var(--f-reg);
+  color: #a8a8a8;
+  white-space: nowrap;
+}
+
+.yi-about__star {
+  position: absolute;
+  left: calc(var(--col) - 41px);
+  bottom: 14px;
+  color: #c4c4c4;
+  font-size: 30px;
+  line-height: 1;
+  animation: yi-flip 3s linear infinite;
+}
+
+/* ---------- 项目详情 ---------- */
+
+.yi-proj__desc {
+  position: absolute;
+  top: 165px;
+  left: calc(60 * var(--vx));
+  width: calc(268 * var(--vx));
+  min-width: 180px;
+  font-family: var(--f-reg);
+  white-space: pre-line;
+  z-index: 10;
+}
+
+.yi-proj__meta {
+  position: absolute;
+  left: calc(60 * var(--vx));
+  bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--f-reg);
+  z-index: 10;
+}
+
+.yi-proj__meta strong {
+  font-family: var(--f-med);
+  font-weight: 400;
+}
+
+.yi-proj__col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(304 * var(--vx));
+  width: calc(778 * var(--vx) + 14px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b5b5b5 transparent;
+}
+
+.yi-proj__canvas {
+  position: relative;
+  width: calc(778 * var(--vx));
+  height: calc(var(--h) * var(--vx));
+}
+
+.yi-proj__title {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  right: 0;
+  font-family: var(--f-reg);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.yi-media {
+  position: absolute;
+  left: calc(var(--x) * var(--vx));
+  top: calc(var(--y) * var(--vx));
+  width: calc(var(--w) * var(--vx));
+  height: calc(var(--h) * var(--vx));
+}
+
+.yi-media img,
+.yi-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- Playground ---------- */
+
+.yi-root--playground {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+}
+
+.yi-root--playground .yi-stage {
+  position: relative;
+}
+
+.yi-root--playground .yi-head,
+.yi-root--playground .yi-nav,
+.yi-root--playground .yi-contact {
+  position: fixed;
+}
+
+.yi-root--playground .yi-nav__about {
+  visibility: hidden;
+}
+
+.yi-play {
+  position: relative;
+  height: calc(968 * var(--vx));
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.yi-play__card {
+  position: absolute;
+  left: calc(var(--x) * var(--vx));
+  top: calc(var(--y) * var(--vx));
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.yi-play__cap {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  column-gap: 10px;
+  height: 39px;
+  white-space: nowrap;
+}
+
+.yi-play__kind {
+  font-family: var(--f-reg);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.yi-play__year {
+  grid-column: 1 / -1;
+}
+
+.yi-play__card img {
+  display: block;
+  margin-left: calc(var(--ix) * var(--vx));
+  width: calc(var(--w) * var(--vx));
+  height: calc(var(--h) * var(--vx));
+  object-fit: contain;
+}
+
+.yi-play.has-focus .yi-play__card:not(.is-on) {
+  filter: blur(12px);
+  opacity: 0.55;
+}
+
+.yi-play__card.is-on {
+  z-index: 10;
+}
+
+.yi-play__card.is-on .yi-play__kind {
+  opacity: 1;
+}
+
+/* ---------- 动效 ---------- */
+
+.yi-breathe {
+  animation: yi-breathe var(--dur, 20s) linear infinite;
+}
+
+@keyframes yi-breathe {
+  0% {
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: cubic-bezier(0.39, 0.575, 0.565, 1);
+  }
+  25% {
+    transform: translate3d(0, var(--dist), 0);
+    animation-timing-function: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+  }
+  75% {
+    transform: translate3d(0, calc(var(--dist) * -1), 0);
+    animation-timing-function: cubic-bezier(0.47, 0, 0.745, 0.715);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes yi-flip {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes yi-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yi-breathe,
+  .yi-about__star {
+    animation: none;
+  }
+}
+
+/* ---------- 窄屏 ---------- */
+
+@media (max-width: 760px) {
+  .yi-root {
+    --vx: calc((100vw - 32px) / 778);
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    padding: 16px 16px 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .yi-stage {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    order: 3;
+  }
+
+  .yi-head,
+  .yi-nav,
+  .yi-contact,
+  .yi-list,
+  .yi-wordmark,
+  .yi-bobo-copy,
+  .yi-proj__desc,
+  .yi-proj__meta,
+  .yi-proj__col {
+    position: static;
+    left: auto;
+    width: auto;
+    height: auto;
+  }
+
+  .yi-head {
+    order: 1;
+    gap: 24px;
+  }
+
+  .yi-nav {
+    order: 2;
+    justify-content: flex-start;
+    gap: 24px;
+  }
+
+  .yi-nav__about {
+    margin-left: 0;
+  }
+
+  .yi-contact {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  .yi-wordmark {
+    height: auto;
+    width: 64px;
+    order: 1;
+  }
+
+  .yi-root--home .yi-itzy-glass--wordmark.yi-itzy-glass--top.uicom-panter-vision {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: 72px;
+    min-height: 0;
+    order: 3;
+    margin: 0;
+    align-self: stretch;
+  }
+
+  .yi-root--itzy-home .yi-itzy-glass--wordmark.yi-itzy-glass--top.uicom-panter-vision {
+    width: min(92%, 360px);
+    margin: 0 auto;
+    align-self: center;
+    transform: none;
+  }
+
+  .yi-root--itzy-home .yi-stage .yi-list {
+    order: 1;
+    margin-top: 0;
+    padding-top: 12px;
+    border-top: 1px solid #000;
+  }
+
+  .yi-root--itzy-home .yi-stage .yi-gallery {
+    order: 2;
+    padding-top: 28px;
+  }
+
+  .yi-root--itzy-home .yi-stage .yi-bobo-copy {
+    order: 3;
+  }
+
+  .yi-root--home .yi-head {
+    order: 1;
+  }
+
+  .yi-root--home .yi-nav {
+    order: 2;
+  }
+
+  .yi-root--home .yi-stage {
+    order: 4;
+  }
+
+  .yi-wordmark {
+    order: 1;
+  }
+
+  .yi-gallery {
+    order: 3;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 16px;
+    padding-top: 22px;
+  }
+
+  .yi-root .yi-thumb {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    aspect-ratio: var(--w) / var(--h);
+  }
+
+  .yi-thumb__label {
+    left: 0;
+    top: -22px;
+  }
+
+  .yi-thumb__media {
+    filter: blur(6px);
+  }
+
+  .yi-list {
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+
+  .yi-root .yi-list__item {
+    position: static;
+  }
+
+  .yi-bobo-copy {
+    order: 4;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .yi-bobo-copy__text {
+    width: auto;
+  }
+
+  .yi-bobo-copy__trigger {
+    margin-bottom: 0;
+  }
+
+  .yi-bobo {
+    position: fixed;
+  }
+
+  .yi-bobo__shot {
+    --vy: calc(100vh / 900);
+    --vx: calc(100vw / 1440);
+  }
+
+  .yi-proj__desc {
+    order: 1;
+  }
+
+  .yi-proj__meta {
+    order: 2;
+  }
+
+  .yi-proj__col {
+    order: 3;
+    overflow: visible;
+  }
+
+  .yi-root--project .yi-list {
+    order: 4;
+  }
+
+  .yi-about {
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  .yi-about__bio {
+    position: relative;
+    left: 16px;
+    top: 72px;
+    width: calc(100% - 32px);
+    white-space: normal;
+  }
+
+  .yi-about__tag {
+    display: none;
+  }
+
+  .yi-root--playground .yi-head,
+  .yi-root--playground .yi-nav {
+    position: static;
+  }
+
+  .yi-root--playground {
+    --vx: calc(100vw / 1440);
+  }
+}

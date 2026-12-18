@@ -304,6 +304,8 @@ export function buildMenuGroups(): MenuGroup[] {
         { to: '/pv/variety', label: 'PV · 综艺合集' },
         { to: '/pv/albums', label: 'PV · 专辑' },
         { to: '/pv/jar', label: 'PV · 金色记忆球' },
+        { to: '/pv/works', label: 'PV · Selected works', note: 'works 页副本' },
+        { to: '/pv/setlist', label: 'PV · 巡演歌单', note: 'LCLA News 版式 · Tunnel Vision setlist' },
         { to: '/cube', label: 'Cube', note: '魔方旋转 + 参考视频' },
         { to: '/folder', label: 'Folder', note: '3D 文件夹点开 + 参考视频' },
         { to: '/jar', label: 'Mood Jar', note: '纸条变发光球放进罐子' },
@@ -314,6 +316,8 @@ export function buildMenuGroups(): MenuGroup[] {
         { to: '/capslock', label: 'Capslock Drop', note: '倒计时 · 专辑封面 3D 环变形 + 原视频' },
         { to: '/works', label: 'Selected Works', note: 'Flat / Tilt / Ring / Gallery 漂浮专辑环 + 鼠标推开' },
         { to: '/unveil', label: 'Unveil Studio', note: '斜向 3D 专辑堆叠 · 放射模糊 / 碎裂 / 溶解 / 半调转场' },
+        { to: '/yaara-portfolio', label: 'Yaara Portfolio', note: 'yaaraisraeli.com 复刻 · Home / 项目页 / Playground' },
+        { to: '/home-page', label: 'Home Page', note: 'yaaraisraeli.com 复刻 · 独立路由 /home-page' },
       ],
     },
     {

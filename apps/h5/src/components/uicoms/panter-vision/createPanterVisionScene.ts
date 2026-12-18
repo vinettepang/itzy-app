@@ -9,6 +9,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import helvetikerBold from 'three/examples/fonts/helvetiker_bold.typeface.json';
 import {
   drawPosterCanvas,
+  getPosterFrameMetrics,
   POSTER_ASPECT,
   type PosterCanvasLayout,
   type PosterDrawOptions,
@@ -32,6 +33,18 @@ export type PanterVisionSceneOptions = {
   posterHorizontalInset?: number;
   /** 背景海报内容区占容器宽度比例（如 0.75）；不影响玻璃字缩放 */
   posterContentWidthRatio?: number;
+  /** clear：默认透明玻璃；black：深色玻璃字 */
+  glassVariant?: 'clear' | 'black';
+  /** fill：按容器尽量撑满；fillHeight：按高度撑满（窄栏竖排位） */
+  glassFit?: 'poster' | 'fill' | 'fillHeight';
+  /** 玻璃字额外缩放系数，默认 1 */
+  glassScale?: number;
+  /** 绕 Z 轴旋转（度），正值为逆时针 */
+  glassRotationDeg?: number;
+  /** 用整个视口跟踪指针（适合小尺寸玻璃字槽位） */
+  followViewportPointer?: boolean;
+  /** WebGL 清屏色，与槽位/页面底色一致时可避免旋转时黑边 */
+  clearColor?: string | number;
 };
 
 export type PanterMotion = 'stagger' | 'together';
@@ -68,18 +81,22 @@ const ChromaticShader = {
   `,
 };
 
+type StudioEnvMode = false | 'light' | 'page';
+
 /**
  * 默认：黑底 + 白色柔光箱条纹，玻璃表面会反射出参考图里的黑白长条高光。
- * light：浅色底 + 白 / 蓝 / 柠檬绿条纹，用于浅色背景，避免侧面反射出黑影。
+ * light：浅色底 + 彩条纹；page：与页面同灰底，避免旋转时出现亮白反光。
  */
-function createStudioEnvTexture(light = false): THREE.CanvasTexture {
+function createStudioEnvTexture(mode: StudioEnvMode, pageHex = '#e0e0e0'): THREE.CanvasTexture {
   const w = 1024;
   const h = 512;
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d')!;
-  if (light) {
+  if (mode === 'page') {
+    ctx.fillStyle = pageHex;
+  } else if (mode === 'light') {
     const bg = ctx.createLinearGradient(0, 0, 0, h);
     bg.addColorStop(0, '#bcd6ee');
     bg.addColorStop(0.5, '#6f90b2');
@@ -108,10 +125,14 @@ function createStudioEnvTexture(light = false): THREE.CanvasTexture {
   softbox(860, 60, 90, 400);
   softbox(300, 470, 420, 20, 0.6);
   softbox(150, 8, 600, 16, 0.7);
-  if (light) {
+  if (mode === 'light') {
     softbox(150, 60, 80, 380, 0.7, '42,160,255');
     softbox(500, 260, 90, 220, 0.65, '205,255,30');
     softbox(700, 40, 60, 360, 0.55, '120,200,255');
+  } else if (mode === 'page') {
+    softbox(120, 50, 90, 360, 0.12, '130,130,130');
+    softbox(480, 200, 120, 180, 0.1, '115,115,115');
+    softbox(680, 30, 70, 400, 0.08, '140,140,140');
   }
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -170,7 +191,19 @@ export async function createPanterVisionScene({
   posterLayout = 'framed',
   posterHorizontalInset = 0,
   posterContentWidthRatio = 0,
+  glassVariant = 'clear',
+  glassFit = 'poster',
+  glassScale = 1,
+  glassRotationDeg = 0,
+  followViewportPointer = false,
+  clearColor,
 }: PanterVisionSceneOptions): Promise<PanterVisionSceneHandle> {
+  const glassRotationZ = (glassRotationDeg * Math.PI) / 180;
+  const clear = new THREE.Color(clearColor ?? 0x000000);
+  const pageMatchedBg = clearColor !== undefined;
+  const pageHex =
+    typeof clearColor === 'string' ? clearColor : `#${clear.getHexString()}`;
+  const smoothLerp = followViewportPointer ? 0.11 : 0.06;
   const width = Math.max(container.clientWidth, 1);
   const height = Math.max(container.clientHeight, 1);
   const dpr = () => Math.min(window.devicePixelRatio, dprCap);
@@ -210,13 +243,16 @@ export async function createPanterVisionScene({
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(dpr());
   renderer.setSize(width, height, false);
-  renderer.setClearColor(0x000000, 1);
+  renderer.setClearColor(clear, 1);
   renderer.toneMapping = backdrop ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.1;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
+  if (pageMatchedBg) {
+    scene.background = clear.clone();
+  }
   const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 80);
   const posterDistance = 6.5;
   const cameraZ = posterDistance + 3.2;
@@ -233,26 +269,28 @@ export async function createPanterVisionScene({
   const { letters, height: wordHeight } = createGlassLetters(glassText);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const studioTex = createStudioEnvTexture(!!backdrop);
+  const envMode: StudioEnvMode = backdrop ? (pageMatchedBg ? 'page' : 'light') : false;
+  const studioTex = createStudioEnvTexture(envMode, pageHex);
   const envTex = pmrem.fromEquirectangular(studioTex).texture;
   studioTex.dispose();
 
+  const blackGlass = glassVariant === 'black';
   const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff,
-    metalness: 0,
-    roughness: 0.02,
-    transmission: 1,
-    thickness: 1.6,
+    color: blackGlass ? 0x080808 : 0xffffff,
+    metalness: blackGlass ? 0.08 : 0,
+    roughness: blackGlass ? 0.06 : 0.02,
+    transmission: blackGlass ? 0.88 : 1,
+    thickness: blackGlass ? 2.4 : 1.6,
     ior: 1.7,
-    dispersion: 7,
+    dispersion: blackGlass ? 4 : 7,
     specularIntensity: 1,
     clearcoat: 1,
-    clearcoatRoughness: 0.02,
+    clearcoatRoughness: blackGlass ? 0.04 : 0.02,
     envMap: envTex,
-    envMapIntensity: 1.6,
+    envMapIntensity: blackGlass ? (pageMatchedBg ? 0.55 : 1.15) : 1.6,
     side: THREE.DoubleSide,
-    attenuationColor: new THREE.Color(0xf4f6ff),
-    attenuationDistance: 6,
+    attenuationColor: new THREE.Color(blackGlass ? 0x000000 : 0xf4f6ff),
+    attenuationDistance: blackGlass ? 0.65 : 6,
   });
 
   const glassPivot = new THREE.Group();
@@ -286,17 +324,28 @@ export async function createPanterVisionScene({
   composer.setSize(width, height);
   composer.addPass(new RenderPass(scene, camera));
   const chroma = new ShaderPass(ChromaticShader);
+  if (pageMatchedBg) {
+    chroma.uniforms.uAmount.value = 0.00055;
+  }
   composer.addPass(chroma);
   composer.addPass(new OutputPass());
 
   const pointer = { x: 0, y: 0 };
   const smooth = { x: 0, y: 0 };
   const onPointerMove = (e: PointerEvent) => {
+    if (followViewportPointer) {
+      const w = Math.max(window.innerWidth, 1);
+      const h = Math.max(window.innerHeight, 1);
+      pointer.x = (e.clientX / w) * 2 - 1;
+      pointer.y = -((e.clientY / h) * 2 - 1);
+      return;
+    }
     const rect = container.getBoundingClientRect();
     pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
   };
-  container.addEventListener('pointermove', onPointerMove);
+  const pointerTarget = followViewportPointer ? window : container;
+  pointerTarget.addEventListener('pointermove', onPointerMove);
 
   let paused = false;
   let raf = 0;
@@ -317,14 +366,36 @@ export async function createPanterVisionScene({
     camera.updateProjectionMatrix();
 
     const plane = planeSizeForCamera(camera, cameraZ + posterDistance);
+    const posterPad = pageMatchedBg ? 1.32 : 1;
     posterPlane.geometry.dispose();
-    posterPlane.geometry = new THREE.PlaneGeometry(plane.width, plane.height);
+    posterPlane.geometry = new THREE.PlaneGeometry(plane.width * posterPad, plane.height * posterPad);
 
     const visible = planeSizeForCamera(camera, cameraZ);
-    const layoutFrameW = Math.min(visible.width, visible.height * POSTER_ASPECT);
-    const fit = motion === 'together' ? 0.8 : 1.02;
-    const scale = Math.min((layoutFrameW * fit) / wordWidth, (visible.height * 0.55) / wordHeight);
-    word.scale.setScalar(scale);
+    const frameMetrics = getPosterFrameMetrics(
+      w,
+      h,
+      posterLayout,
+      posterHorizontalInset,
+      posterContentWidthRatio,
+    );
+    const layoutFrameW =
+      posterContentWidthRatio > 0 || posterHorizontalInset > 0
+        ? (frameMetrics.frameW / w) * visible.width
+        : Math.min(visible.width, visible.height * POSTER_ASPECT);
+    const fit = glassFit === 'fill' ? 0.94 : motion === 'together' ? 0.8 : 1.02;
+    let scale: number;
+    if (glassFit === 'fillHeight' && glassRotationDeg !== 0) {
+      scale = Math.min((visible.height * 0.9) / wordWidth, (visible.width * 0.92) / wordHeight);
+    } else if (glassFit === 'fillHeight') {
+      scale = (visible.height * 0.9) / wordHeight;
+    } else if (glassFit === 'fill') {
+      scale = Math.min((visible.width * fit) / wordWidth, (visible.height * fit) / wordHeight);
+    } else {
+      scale = Math.min((layoutFrameW * fit) / wordWidth, (visible.height * 0.55) / wordHeight);
+    }
+    const finalScale = scale * glassScale;
+    word.scale.setScalar(finalScale);
+    word.position.x = 0;
     glassPivot.position.set(0, 0, 0);
     glassPivot.userData.baseY = visible.height * 0.04;
 
@@ -346,13 +417,22 @@ export async function createPanterVisionScene({
     }
     layoutScene(w, h);
 
-    smooth.x += (pointer.x - smooth.x) * 0.06;
-    smooth.y += (pointer.y - smooth.y) * 0.06;
+    smooth.x += (pointer.x - smooth.x) * smoothLerp;
+    smooth.y += (pointer.y - smooth.y) * smoothLerp;
+
+    const idleY = followViewportPointer ? 0.12 : 0.5;
+    const idleX = followViewportPointer ? 0.05 : 0.16;
+    const ptrY = followViewportPointer ? 0.72 : 0.35;
+    const ptrX = followViewportPointer ? 0.48 : 0.22;
+    const ptrShiftX = followViewportPointer ? 0.14 : 0;
+    const ptrShiftY = followViewportPointer ? 0.1 : 0;
+    const camX = followViewportPointer ? 0.42 : 0.3;
+    const camY = followViewportPointer ? 0.32 : 0.22;
 
     if (motion === 'together') {
-      word.rotation.y = Math.sin(t * 0.5) * 0.5 + smooth.x * 0.35;
-      word.rotation.x = Math.sin(t * 0.37 + 0.8) * 0.16 - smooth.y * 0.22;
-      word.rotation.z = -0.04 + Math.sin(t * 0.29) * 0.04;
+      word.rotation.y = Math.sin(t * 0.5) * idleY + smooth.x * ptrY;
+      word.rotation.x = Math.sin(t * 0.37 + 0.8) * idleX - smooth.y * ptrX;
+      word.rotation.z = glassRotationZ + (-0.04 + Math.sin(t * 0.29) * 0.04);
     } else {
       letterMeshes.forEach((mesh, i) => {
         const phase = i * 0.7;
@@ -361,12 +441,14 @@ export async function createPanterVisionScene({
         mesh.position.y = Math.sin(t * 0.9 + phase) * wordHeight * 0.03;
       });
       word.rotation.y = smooth.x * 0.12;
-      word.rotation.z = -0.06 + Math.sin(t * 0.29) * 0.04;
+      word.rotation.z = glassRotationZ + (-0.06 + Math.sin(t * 0.29) * 0.04);
     }
-    glassPivot.position.y = (glassPivot.userData.baseY ?? 0) + Math.sin(t * 0.8) * 0.04;
+    glassPivot.position.x = smooth.x * ptrShiftX;
+    glassPivot.position.y =
+      (glassPivot.userData.baseY ?? 0) + smooth.y * ptrShiftY + Math.sin(t * 0.8) * 0.04;
 
-    camera.position.x = smooth.x * 0.3;
-    camera.position.y = smooth.y * 0.22;
+    camera.position.x = smooth.x * camX;
+    camera.position.y = smooth.y * camY;
     camera.lookAt(0, 0, 0);
 
     composer.render();
@@ -384,7 +466,7 @@ export async function createPanterVisionScene({
   const dispose = () => {
     cancelAnimationFrame(raf);
     ro.disconnect();
-    container.removeEventListener('pointermove', onPointerMove);
+    pointerTarget.removeEventListener('pointermove', onPointerMove);
     for (const l of letters) l.geometry.dispose();
     glassMat.dispose();
     posterPlane.geometry.dispose();

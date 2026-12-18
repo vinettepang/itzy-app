@@ -27,6 +27,12 @@ export type PanterVisionHeroProps = {
   posterHorizontalInset?: number;
   /** 背景字版面宽度占比（如 0.75），玻璃字大小不受影响 */
   posterContentWidthRatio?: number;
+  glassVariant?: 'clear' | 'black';
+  glassFit?: 'poster' | 'fill' | 'fillHeight';
+  glassScale?: number;
+  glassRotationDeg?: number;
+  followViewportPointer?: boolean;
+  clearColor?: string | number;
 };
 
 export type { PanterBackdrop, PanterMotion };
@@ -46,6 +52,12 @@ export default function PanterVisionHero({
   posterLayout = 'framed',
   posterHorizontalInset = 0,
   posterContentWidthRatio = 0,
+  glassVariant = 'clear',
+  glassFit = 'poster',
+  glassScale = 1,
+  glassRotationDeg = 0,
+  followViewportPointer = false,
+  clearColor,
 }: PanterVisionHeroProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const handleRef = useRef<Awaited<ReturnType<typeof createPanterVisionScene>> | null>(null);
@@ -75,6 +87,12 @@ export default function PanterVisionHero({
       posterLayout,
       posterHorizontalInset,
       posterContentWidthRatio,
+      glassVariant,
+      glassFit,
+      glassScale,
+      glassRotationDeg,
+      followViewportPointer,
+      clearColor,
     })
       .then((scene) => {
         if (cancelled) {
@@ -102,7 +120,7 @@ export default function PanterVisionHero({
       handleRef.current?.dispose();
       handleRef.current = null;
     };
-  }, [dprCap, poster, glassText, backdrop, motion, posterLayout, posterHorizontalInset, posterContentWidthRatio]);
+  }, [dprCap, poster, glassText, backdrop, motion, posterLayout, posterHorizontalInset, posterContentWidthRatio, glassVariant, glassFit, glassScale, glassRotationDeg, followViewportPointer, clearColor]);
 
   useLayoutEffect(() => {
     syncPause();
