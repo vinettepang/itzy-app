@@ -493,10 +493,17 @@ export default function PvDollsPage() {
 
                 <div className="pvd-lineup__body">
                   <div className="pvd-lineup__intro">
-                    <h2 id={`pvd-lineup-title-${lineup.id}`} className="pvd-lineup__title">
-                      × {lineup.productNameZh ?? lineup.productName}
-                      {lineup.productNameZh ? null : <sup>®</sup>}
-                    </h2>
+                    <div className="pvd-lineup__heading">
+                      <h2 id={`pvd-lineup-title-${lineup.id}`} className="pvd-lineup__title">
+                        × {lineup.productNameZh ?? lineup.productName}
+                        {lineup.productNameZh ? null : <sup>®</sup>}
+                      </h2>
+                      {lineup.productNameZh ? (
+                        <span className="pvd-lineup__name-en">
+                          {lineup.nameEn ?? lineup.productName}
+                        </span>
+                      ) : null}
+                    </div>
                     <span className="pvd-lineup__series">+ {lineup.series}</span>
                     <p className="pvd-lineup__desc">{lineup.officialSource}</p>
                     {lineup.imagePlaceholder ? (

@@ -105,6 +105,7 @@ export type CatalogLineupSection = {
   seriesIndex: string;
   productName: string;
   productNameZh?: string;
+  nameEn?: string;
   collection: string;
   year: number;
   category: string;

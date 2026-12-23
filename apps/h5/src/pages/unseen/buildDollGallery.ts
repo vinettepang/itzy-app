@@ -275,6 +275,7 @@ export function buildProductLineups(catalog: DollCatalog): CatalogLineupSection[
       seriesIndex: `${product.series}-${String(index + 1).padStart(2, '0')}`,
       productName: product.productName,
       productNameZh: product.productNameZh,
+      nameEn: product.nameEn,
       collection: product.collection,
       year: product.year,
       category: product.category,
