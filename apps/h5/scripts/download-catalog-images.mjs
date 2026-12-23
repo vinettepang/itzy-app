@@ -20,17 +20,21 @@ const WDZY_CHARACTER_URLS = {
   CABBIT: 'https://i.ebayimg.com/images/g/j54AAOSwUS1jWchw/s-l1600.jpg',
 };
 
-// TWINZY character art (JYP Japan official store)
+// TWINZY face cushion — JYP assets (JAN order offset vs twinzyName)
+const TWINZY_JAN = [
+  'https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825737_01_1d85fc09-5b44-4dfb-88e1-30237c3f79f9.jpg?v=1754586069',
+  'https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825744_01_d2e9871c-ef6c-40da-a35c-aefa2bbfd461.jpg?v=1754586072',
+  'https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825751_01_a70af6f4-f0c4-4bf7-abfe-5551a77a3980.jpg?v=1754586074',
+  'https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825768_01_1_92a03b6d-493f-48e9-a8e3-c46612e837eb.jpg?v=1754586077',
+  'https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825775_01.jpg?v=1716522235',
+];
+
 const TWINZY_CHARACTER_URLS = {
-  KKengEE:
-    'https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825737_01_1d85fc09-5b44-4dfb-88e1-30237c3f79f9.jpg?v=1754586069',
-  'Li-Li':
-    'https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825744_01_d2e9871c-ef6c-40da-a35c-aefa2bbfd461.jpg?v=1754586072',
-  RyuJJi:
-    'https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825751_01_a70af6f4-f0c4-4bf7-abfe-5551a77a3980.jpg?v=1754586074',
-  RyeoWoo:
-    'https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825768_01_1_92a03b6d-493f-48e9-a8e3-c46612e837eb.jpg?v=1754586077',
-  NAong: 'https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825775_01.jpg?v=1716522235',
+  KKengEE: TWINZY_JAN[0],
+  'Li-Li': TWINZY_JAN[0],
+  RyuJJi: TWINZY_JAN[1],
+  RyeoWoo: TWINZY_JAN[2],
+  NAong: TWINZY_JAN[3],
 };
 
 function characterKey(member) {

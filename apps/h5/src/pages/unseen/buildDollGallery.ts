@@ -1,4 +1,5 @@
 import type {
+  CatalogLineupSection,
   CatalogMember,
   CatalogProduct,
   DollCatalog,
@@ -260,6 +261,42 @@ export function buildDollGallery(catalog: DollCatalog): UnseenDoll[] {
   const wdzyRow = buildRow('wdzy', WDZY_CORE_ID, catalog, 0);
   const twinzyRow = buildRow('twinzy', TWINZY_CORE_ID, catalog, 5);
   return [...wdzyRow, ...twinzyRow];
+}
+
+const LINEUP_SERIES = ['twinzy', 'wdzy'] as const;
+
+/** 按 catalog 商品系列展开：每个系列 5 名成员的单品图 */
+export function buildProductLineups(catalog: DollCatalog): CatalogLineupSection[] {
+  return LINEUP_SERIES.flatMap((seriesKey) => {
+    const products = catalog[seriesKey];
+    return products.map((product, index) => ({
+      id: product.id,
+      series: product.series,
+      seriesIndex: `${product.series}-${String(index + 1).padStart(2, '0')}`,
+      productName: product.productName,
+      productNameZh: product.productNameZh,
+      collection: product.collection,
+      year: product.year,
+      category: product.category,
+      line: product.line,
+      status: product.status,
+      officialSource: product.officialSource,
+      imagePlaceholder: product.imagePlaceholder ?? false,
+      items: MEMBER_ORDER.flatMap((memberName) => {
+        const member = product.members.find((m) => m.member === memberName);
+        if (!member) return [];
+        return [
+          {
+            member: memberName,
+            characterName: memberCharacter(member),
+            src: resolveImage(member.filename),
+            backSrc: member.backFilename ? resolveImage(member.backFilename) || undefined : undefined,
+            dollId: `${seriesKey}-${memberName.toLowerCase()}`,
+          },
+        ];
+      }),
+    }));
+  });
 }
 
 export const UNSEEN_OVERVIEW_SCALE = 0.3;

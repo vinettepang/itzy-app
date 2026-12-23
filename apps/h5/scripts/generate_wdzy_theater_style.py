@@ -17,32 +17,20 @@ OUT_DIR = ROOT / "src/assets/wdzy-theater-style"
 EXTRACTED_DIR = OUT_DIR / "extracted"
 CARDS_DIR = OUT_DIR / "cards"
 
+JAN = [
+    "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825737_01_1d85fc09-5b44-4dfb-88e1-30237c3f79f9.jpg?v=1754586069",
+    "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825744_01_d2e9871c-ef6c-40da-a35c-aefa2bbfd461.jpg?v=1754586072",
+    "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825751_01_a70af6f4-f0c4-4bf7-abfe-5551a77a3980.jpg?v=1754586074",
+    "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825768_01_1_92a03b6d-493f-48e9-a8e3-c46612e837eb.jpg?v=1754586077",
+    "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825775_01.jpg?v=1716522235",
+]
+
 CHARACTERS = [
-    {
-        "name": "KKengEE",
-        "url": "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825737_01_1d85fc09-5b44-4dfb-88e1-30237c3f79f9.jpg?v=1754586069",
-        "filename": "twinzy_kkengee_original_plush_2024.jpg",
-    },
-    {
-        "name": "Li-Li",
-        "url": "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825744_01_d2e9871c-ef6c-40da-a35c-aefa2bbfd461.jpg?v=1754586072",
-        "filename": "twinzy_lili_original_plush_2024.jpg",
-    },
-    {
-        "name": "RyuJJi",
-        "url": "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825751_01_a70af6f4-f0c4-4bf7-abfe-5551a77a3980.jpg?v=1754586074",
-        "filename": "twinzy_ryujji_original_plush_2024.jpg",
-    },
-    {
-        "name": "RyeoWoo",
-        "url": "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825768_01_1_92a03b6d-493f-48e9-a8e3-c46612e837eb.jpg?v=1754586077",
-        "filename": "twinzy_ryeowoo_original_plush_2024.jpg",
-    },
-    {
-        "name": "NAong",
-        "url": "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825775_01.jpg?v=1716522235",
-        "filename": "twinzy_naong_original_plush_2024.jpg",
-    },
+    {"name": "KKengEE", "url": JAN[0], "filename": "twinzy_kkengee_original_plush_2024.jpg"},
+    {"name": "Li-Li", "url": JAN[1], "filename": "twinzy_lili_original_plush_2024.jpg"},
+    {"name": "RyuJJi", "url": JAN[2], "filename": "twinzy_ryujji_original_plush_2024.jpg"},
+    {"name": "RyeoWoo", "url": JAN[3], "filename": "twinzy_ryeowoo_original_plush_2024.jpg"},
+    {"name": "NAong", "url": JAN[4], "filename": "twinzy_naong_original_plush_2024.jpg"},
 ]
 
 # Sampled from theater reference (fig2): cerulean sky + vermillion accent

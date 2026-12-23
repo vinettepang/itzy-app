@@ -1,7 +1,7 @@
 {
   "meta": {
     "project": "ITZY WDZY & TWINZY Catalog",
-    "version": "0.4",
+    "version": "0.6",
     "description": "Unified structured dataset for WDZY + TWINZY (plush + MD + accessories partial coverage) + SEGA UFO Catcher (v1.0/2.0/3.0) + Cable Mascot (official model numbers) + Cable Mascot (official model numbers)",
     "note": "This is a curated partial dataset, not full official inventory",
     "created": "2026"
@@ -64,7 +64,14 @@
         "Yeji": "H24×W15.5 (cm)"
       },
       "line": "KR",
-      "release": "2021-03-12 9am KST, 8H drop"
+      "release": "2021-03-12 9am KST, 8H drop",
+      "productNameZh": "韩版立偶",
+      "nameAlias": "韩立",
+      "nameEn": "WDZY STANDING DOLL",
+      "company": "LINE FRIEND",
+      "price": "约 24,000 – 28,000 韩元",
+      "description": "约 14–18 cm 站姿常规大娃，无挂链，填充饱满圆润",
+      "sourceUrl": "https://kpoppinkstore.com"
     },
     {
       "id": "wdzy_keyring_2021",
@@ -81,31 +88,41 @@
           "member": "Yeji",
           "character": "HATT",
           "filename": "wdzy_hatt_keyring_2021.png",
-          "image": "img/wdzy_hatt_keyring_2021.png"
+          "image": "img/wdzy_hatt_keyring_2021.png",
+          "backFilename": "wdzy_hatt_keyring_2021_back.png",
+          "backImage": "img/wdzy_hatt_keyring_2021_back.png"
         },
         {
           "member": "Lia",
           "character": "LYA",
           "filename": "wdzy_lya_keyring_2021.png",
-          "image": "img/wdzy_lya_keyring_2021.png"
+          "image": "img/wdzy_lya_keyring_2021.png",
+          "backFilename": "wdzy_lya_keyring_2021_back.png",
+          "backImage": "img/wdzy_lya_keyring_2021_back.png"
         },
         {
           "member": "Ryujin",
           "character": "TUK",
           "filename": "wdzy_tuk_keyring_2021.png",
-          "image": "img/wdzy_tuk_keyring_2021.png"
+          "image": "img/wdzy_tuk_keyring_2021.png",
+          "backFilename": "wdzy_tuk_keyring_2021_back.png",
+          "backImage": "img/wdzy_tuk_keyring_2021_back.png"
         },
         {
           "member": "Chaeryeong",
           "character": "CHUNG_EE",
           "filename": "wdzy_chung_ee_keyring_2021.png",
-          "image": "img/wdzy_chung_ee_keyring_2021.png"
+          "image": "img/wdzy_chung_ee_keyring_2021.png",
+          "backFilename": "wdzy_chung_ee_keyring_2021_back.png",
+          "backImage": "img/wdzy_chung_ee_keyring_2021_back.png"
         },
         {
           "member": "Yuna",
           "character": "CABBIT",
           "filename": "wdzy_cabbit_keyring_2021.png",
-          "image": "img/wdzy_cabbit_keyring_2021.png"
+          "image": "img/wdzy_cabbit_keyring_2021.png",
+          "backFilename": "wdzy_cabbit_keyring_2021_back.png",
+          "backImage": "img/wdzy_cabbit_keyring_2021_back.png"
         }
       ],
       "status": "discontinued",
@@ -123,110 +140,14 @@
         "Ryujin": "H11.5×W10.5 (cm)",
         "Chaeryeong": "H13.5×W10.5 (cm)",
         "Yuna": "H12.5×W10.5 (cm)"
-      }
-    },
-    {
-      "id": "wdzy_face_keyring_2021",
-      "series": "WDZY",
-      "collection": "LINE FRIENDS Launch",
-      "year": 2021,
-      "category": "Keyring",
-      "productName": "Face Plush Keyring",
-      "region": [
-        "KR"
-      ],
-      "members": [
-        {
-          "member": "Yeji",
-          "character": "HATT",
-          "filename": "wdzy_hatt_face_keyring_2021.png",
-          "image": "img/wdzy_hatt_face_keyring_2021.png"
-        },
-        {
-          "member": "Lia",
-          "character": "LYA",
-          "filename": "wdzy_lya_face_keyring_2021.png",
-          "image": "img/wdzy_lya_face_keyring_2021.png"
-        },
-        {
-          "member": "Ryujin",
-          "character": "TUK",
-          "filename": "wdzy_tuk_face_keyring_2021.png",
-          "image": "img/wdzy_tuk_face_keyring_2021.png"
-        },
-        {
-          "member": "Chaeryeong",
-          "character": "CHUNG_EE",
-          "filename": "wdzy_chung_ee_face_keyring_2021.png",
-          "image": "img/wdzy_chung_ee_face_keyring_2021.png"
-        },
-        {
-          "member": "Yuna",
-          "character": "CABBIT",
-          "filename": "wdzy_cabbit_face_keyring_2021.png",
-          "image": "img/wdzy_cabbit_face_keyring_2021.png"
-        }
-      ],
-      "status": "discontinued",
-      "tags": [
-        "face",
-        "keyring"
-      ],
-      "image": "img/wdzy_hatt_face_keyring_2021.png",
-      "officialSource": "LINE FRIENDS WDZY",
-      "line": "KR",
-      "release": "2021-03-12 9am KST, 8H drop"
-    },
-    {
-      "id": "wdzy_coin_pouch_2021",
-      "series": "WDZY",
-      "collection": "LINE FRIENDS Launch",
-      "year": 2021,
-      "category": "Pouch",
-      "productName": "Coin Pouch",
-      "region": [
-        "KR"
-      ],
-      "members": [
-        {
-          "member": "Yeji",
-          "character": "HATT",
-          "filename": "wdzy_hatt_coin_pouch_2021.png",
-          "image": "img/wdzy_hatt_coin_pouch_2021.png"
-        },
-        {
-          "member": "Lia",
-          "character": "LYA",
-          "filename": "wdzy_lya_coin_pouch_2021.png",
-          "image": "img/wdzy_lya_coin_pouch_2021.png"
-        },
-        {
-          "member": "Ryujin",
-          "character": "TUK",
-          "filename": "wdzy_tuk_coin_pouch_2021.png",
-          "image": "img/wdzy_tuk_coin_pouch_2021.png"
-        },
-        {
-          "member": "Chaeryeong",
-          "character": "CHUNG_EE",
-          "filename": "wdzy_chung_ee_coin_pouch_2021.png",
-          "image": "img/wdzy_chung_ee_coin_pouch_2021.png"
-        },
-        {
-          "member": "Yuna",
-          "character": "CABBIT",
-          "filename": "wdzy_cabbit_coin_pouch_2021.png",
-          "image": "img/wdzy_cabbit_coin_pouch_2021.png"
-        }
-      ],
-      "status": "discontinued",
-      "tags": [
-        "pouch"
-      ],
-      "image": "img/wdzy_hatt_coin_pouch_2021.png",
-      "officialSource": "LINE FRIENDS WDZY",
-      "line": "KR",
-      "release": "2021-03-12 9am KST, 8H drop"
+      },
+      "productNameZh": "韩版挂件",
+      "nameAlias": "韩挂",
+      "nameEn": "WDZY PLUSH BAG CHARM",
+      "company": "LINE FRIEND",
+      "price": "约 15,000 – 18,000 韩元",
+      "description": "约 10–11 cm 迷你站姿挂件，配金属龙虾扣与圆环",
+      "sourceUrl": "https://ebay.com"
     },
     {
       "series": "WDZY",
@@ -242,43 +163,60 @@
         "kr",
         "phone-stand"
       ],
-      "image": "",
+      "image": "img/wdzy_hatt_stand_2021.png",
       "officialSource": "LINE Friends official (KR), 2021-03-12 9am KST, 8H drop",
       "id": "wdzy_stand_2021",
       "members": [
         {
           "member": "Yeji",
           "character": "HATT",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_hatt_stand_2021.png",
+          "image": "img/wdzy_hatt_stand_2021.png",
+          "backFilename": "wdzy_hatt_stand_2021_back.png",
+          "backImage": "img/wdzy_hatt_stand_2021_back.png"
         },
         {
           "member": "Lia",
           "character": "LYA",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_lya_stand_2021.png",
+          "image": "img/wdzy_lya_stand_2021.png",
+          "backFilename": "wdzy_lya_stand_2021_back.png",
+          "backImage": "img/wdzy_lya_stand_2021_back.png"
         },
         {
           "member": "Ryujin",
           "character": "TUK",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_tuk_stand_2021.png",
+          "image": "img/wdzy_tuk_stand_2021.png",
+          "backFilename": "wdzy_tuk_stand_2021_back.png",
+          "backImage": "img/wdzy_tuk_stand_2021_back.png"
         },
         {
           "member": "Chaeryeong",
           "character": "CHUNG_EE",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_chung_ee_stand_2021.png",
+          "image": "img/wdzy_chung_ee_stand_2021.png",
+          "backFilename": "wdzy_chung_ee_stand_2021_back.png",
+          "backImage": "img/wdzy_chung_ee_stand_2021_back.png"
         },
         {
           "member": "Yuna",
           "character": "CABBIT",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_cabbit_stand_2021.png",
+          "image": "img/wdzy_cabbit_stand_2021.png",
+          "backFilename": "wdzy_cabbit_stand_2021_back.png",
+          "backImage": "img/wdzy_cabbit_stand_2021_back.png"
         }
       ],
       "line": "KR",
-      "release": "2021-03-12 9am KST, 8H drop"
+      "release": "2021-03-12 9am KST, 8H drop",
+      "productNameZh": "韩版支架",
+      "nameAlias": "韩手机支架",
+      "nameEn": "WDZY MOBILE DOLL STAND",
+      "company": "LINE FRIEND",
+      "price": "约 22,000 – 25,000 韩元",
+      "description": "桌面手机支架娃娃，背面印有 “WE ARE WDZY” 圆形标识",
+      "sourceUrl": "https://kpoppinkstore.com"
     },
     {
       "series": "WDZY",
@@ -294,43 +232,51 @@
         "jp",
         "pillow"
       ],
-      "image": "",
+      "image": "img/wdzy_hatt_jp_cushion_2021.png",
       "officialSource": "Ajiya (JP), 2021-08-07 20:00 JST",
       "id": "wdzy_pillow_2021",
       "members": [
         {
           "member": "Yeji",
           "character": "HATT",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_hatt_jp_cushion_2021.png",
+          "image": "img/wdzy_hatt_jp_cushion_2021.png"
         },
         {
           "member": "Lia",
           "character": "LYA",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_lya_jp_cushion_2021.png",
+          "image": "img/wdzy_lya_jp_cushion_2021.png"
         },
         {
           "member": "Ryujin",
           "character": "TUK",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_tuk_jp_cushion_2021.png",
+          "image": "img/wdzy_tuk_jp_cushion_2021.png"
         },
         {
           "member": "Chaeryeong",
           "character": "CHUNG_EE",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_chung_ee_jp_cushion_2021.png",
+          "image": "img/wdzy_chung_ee_jp_cushion_2021.png"
         },
         {
           "member": "Yuna",
           "character": "CABBIT",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_cabbit_jp_cushion_2021.png",
+          "image": "img/wdzy_cabbit_jp_cushion_2021.png"
         }
       ],
       "line": "JP",
-      "release": "2021-08-07 20:00 JST (Ajiya)"
+      "release": "2021-08-07 20:00 JST (Ajiya)",
+      "productNameZh": "日版抱枕",
+      "nameAlias": "抱枕",
+      "nameEn": "WDZY PLUSH CUSHION",
+      "nameJa": "ぬいぐるみクッション",
+      "company": "LINE FRIEND",
+      "price": "3,080 日元（含税）",
+      "description": "大尺寸角色大头毛绒靠垫抱枕，填充松软",
+      "sourceUrl": "https://hmv.co.jp"
     },
     {
       "series": "WDZY",
@@ -347,7 +293,7 @@
         "sega",
         "v1"
       ],
-      "image": "",
+      "image": "img/wdzy_hatt_sega_sitting_2022.png",
       "officialSource": "SEGA UFO Catcher prize, 2022-11-11 CST drop",
       "id": "wdzy_sega_1_2022",
       "size": "10×8×14 (cm)",
@@ -355,36 +301,43 @@
         {
           "member": "Yeji",
           "character": "HATT",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_hatt_sega_sitting_2022.png",
+          "image": "img/wdzy_hatt_sega_sitting_2022.png"
         },
         {
           "member": "Lia",
           "character": "LYA",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_lya_sega_sitting_2022.png",
+          "image": "img/wdzy_lya_sega_sitting_2022.png"
         },
         {
           "member": "Ryujin",
           "character": "TUK",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_tuk_sega_sitting_2022.png",
+          "image": "img/wdzy_tuk_sega_sitting_2022.png"
         },
         {
           "member": "Chaeryeong",
           "character": "CHUNG_EE",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_chung_ee_sega_sitting_2022.png",
+          "image": "img/wdzy_chung_ee_sega_sitting_2022.png"
         },
         {
           "member": "Yuna",
           "character": "CABBIT",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_cabbit_sega_sitting_2022.png",
+          "image": "img/wdzy_cabbit_sega_sitting_2022.png"
         }
       ],
       "line": "SEGA",
-      "release": "2022-11-11"
+      "release": "2022-11-11",
+      "productNameZh": "娃娃机 1.0",
+      "nameEn": "WDZY MORE PLUS SITTING PLUSH",
+      "nameJa": "モアプラスおすわりぬいぐるみ",
+      "company": "世嘉（SEGA Prize）",
+      "price": "非卖品（游戏厅景品，二级市场约 150–300 元人民币）",
+      "description": "正坐原色微笑基础款，双手自然垂放（约 14 cm）",
+      "sourceUrl": "https://sega.jp"
     },
     {
       "series": "WDZY",
@@ -401,7 +354,7 @@
         "sega",
         "v2"
       ],
-      "image": "",
+      "image": "img/wdzy_hatt_jp_cushion_2021.png",
       "officialSource": "SEGA UFO Catcher prize, 2022-11-11 CST drop",
       "id": "wdzy_sega_2_2022",
       "size": "12×8×14 (cm)",
@@ -409,36 +362,44 @@
         {
           "member": "Yeji",
           "character": "HATT",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_hatt_jp_cushion_2021.png",
+          "image": "img/wdzy_hatt_jp_cushion_2021.png"
         },
         {
           "member": "Lia",
           "character": "LYA",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_lya_jp_cushion_2021.png",
+          "image": "img/wdzy_lya_jp_cushion_2021.png"
         },
         {
           "member": "Ryujin",
           "character": "TUK",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_tuk_jp_cushion_2021.png",
+          "image": "img/wdzy_tuk_jp_cushion_2021.png"
         },
         {
           "member": "Chaeryeong",
           "character": "CHUNG_EE",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_chung_ee_jp_cushion_2021.png",
+          "image": "img/wdzy_chung_ee_jp_cushion_2021.png"
         },
         {
           "member": "Yuna",
           "character": "CABBIT",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_cabbit_jp_cushion_2021.png",
+          "image": "img/wdzy_cabbit_jp_cushion_2021.png"
         }
       ],
       "line": "SEGA",
-      "release": "2022-11-11"
+      "release": "2022-11-11",
+      "imagePlaceholder": true,
+      "productNameZh": "娃娃机 2.0",
+      "nameEn": "WDZY MORE PLUS SITTING PLUSH VOL.2",
+      "nameJa": "モアプラスおすわりぬいぐるみ Vol.2",
+      "company": "世嘉（SEGA Prize）",
+      "price": "非卖品（游戏厅景品，二级市场约 150–300 元人民币）",
+      "description": "娃娃机第二弹，换色或眨眼表情款（如 HATT 浅粉紫、CABBIT 眨眼）",
+      "sourceUrl": "https://sega-ufo.com"
     },
     {
       "series": "WDZY",
@@ -455,7 +416,7 @@
         "sega",
         "v3"
       ],
-      "image": "",
+      "image": "img/wdzy_hatt_jp_cushion_2021.png",
       "officialSource": "SEGA UFO Catcher prize, 2022-11-11 CST drop",
       "id": "wdzy_sega_3_2022",
       "size": "12×8×14 (cm)",
@@ -463,36 +424,44 @@
         {
           "member": "Yeji",
           "character": "HATT",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_hatt_jp_cushion_2021.png",
+          "image": "img/wdzy_hatt_jp_cushion_2021.png"
         },
         {
           "member": "Lia",
           "character": "LYA",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_lya_jp_cushion_2021.png",
+          "image": "img/wdzy_lya_jp_cushion_2021.png"
         },
         {
           "member": "Ryujin",
           "character": "TUK",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_tuk_jp_cushion_2021.png",
+          "image": "img/wdzy_tuk_jp_cushion_2021.png"
         },
         {
           "member": "Chaeryeong",
           "character": "CHUNG_EE",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_chung_ee_jp_cushion_2021.png",
+          "image": "img/wdzy_chung_ee_jp_cushion_2021.png"
         },
         {
           "member": "Yuna",
           "character": "CABBIT",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_cabbit_jp_cushion_2021.png",
+          "image": "img/wdzy_cabbit_jp_cushion_2021.png"
         }
       ],
       "line": "SEGA",
-      "release": "2022-11-11"
+      "release": "2022-11-11",
+      "imagePlaceholder": true,
+      "productNameZh": "娃娃机 3.0（小僵尸）",
+      "nameEn": "WDZY MORE PLUS SITTING PLUSH VOL.3",
+      "nameJa": "モアプラスおすわりぬいぐるみ Vol.3",
+      "company": "世嘉（SEGA Prize）",
+      "price": "非卖品（游戏厅景品，二级市场约 180–350 元人民币）",
+      "description": "娃娃机第三弹，双手向前平举的“小僵尸”坐姿款，辨识度最高",
+      "sourceUrl": "https://dtimes.jp"
     },
     {
       "id": "wdzy_cable_mascot_2022",
@@ -556,7 +525,8 @@
         }
       ],
       "line": "JP",
-      "release": "2022"
+      "release": "2022",
+      "productNameZh": "线缆挂件"
     },
     {
       "id": "wdzy_phone_case_2021",
@@ -573,7 +543,7 @@
         "kr",
         "phone-case"
       ],
-      "image": "",
+      "image": "img/wdzy_hatt_jp_cushion_2021.png",
       "officialSource": "LINE FRIENDS WDZY, 2021-03-12 9am KST, 8H drop",
       "line": "KR",
       "release": "2021-03-12 9am KST, 8H drop",
@@ -581,34 +551,36 @@
         {
           "member": "Yeji",
           "character": "hatt",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_hatt_jp_cushion_2021.png",
+          "image": "img/wdzy_hatt_jp_cushion_2021.png"
         },
         {
           "member": "Lia",
           "character": "lya",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_lya_jp_cushion_2021.png",
+          "image": "img/wdzy_lya_jp_cushion_2021.png"
         },
         {
           "member": "Ryujin",
           "character": "tuk",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_tuk_jp_cushion_2021.png",
+          "image": "img/wdzy_tuk_jp_cushion_2021.png"
         },
         {
           "member": "Chaeryeong",
           "character": "chung_ee",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_chung_ee_jp_cushion_2021.png",
+          "image": "img/wdzy_chung_ee_jp_cushion_2021.png"
         },
         {
           "member": "Yuna",
           "character": "cabbit",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_cabbit_jp_cushion_2021.png",
+          "image": "img/wdzy_cabbit_jp_cushion_2021.png"
         }
-      ]
+      ],
+      "imagePlaceholder": true,
+      "productNameZh": "韩版手机壳"
     },
     {
       "id": "wdzy_jp_plush_2021",
@@ -625,7 +597,7 @@
         "jp",
         "plush"
       ],
-      "image": "",
+      "image": "img/wdzy_hatt_jp_plush_s_2021.png",
       "officialSource": "SK Japan / Ajiya (JP)",
       "line": "JP",
       "release": "2021",
@@ -633,34 +605,42 @@
         {
           "member": "Yeji",
           "character": "hatt",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_hatt_jp_plush_s_2021.png",
+          "image": "img/wdzy_hatt_jp_plush_s_2021.png"
         },
         {
           "member": "Lia",
           "character": "lya",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_lya_jp_plush_s_2021.png",
+          "image": "img/wdzy_lya_jp_plush_s_2021.png"
         },
         {
           "member": "Ryujin",
           "character": "tuk",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_tuk_jp_plush_s_2021.png",
+          "image": "img/wdzy_tuk_jp_plush_s_2021.png"
         },
         {
           "member": "Chaeryeong",
           "character": "chung_ee",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_chung_ee_jp_plush_s_2021.png",
+          "image": "img/wdzy_chung_ee_jp_plush_s_2021.png"
         },
         {
           "member": "Yuna",
           "character": "cabbit",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_cabbit_jp_plush_s_2021.png",
+          "image": "img/wdzy_cabbit_jp_plush_s_2021.png"
         }
-      ]
+      ],
+      "productNameZh": "日版立偶",
+      "nameAlias": "日立",
+      "nameEn": "WDZY PLUSH S SIZE",
+      "nameJa": "ぬいぐるみS",
+      "company": "SK JAPAN / LINE FRIEND",
+      "price": "2,200 日元（含税）",
+      "description": "约 16–22 cm 站姿公仔（S Size），表情与配件细节微调",
+      "sourceUrl": "https://sk-japan.co.jp"
     },
     {
       "id": "wdzy_jp_keyring_2021",
@@ -677,7 +657,7 @@
         "jp",
         "keyring"
       ],
-      "image": "",
+      "image": "img/wdzy_hatt_jp_ballchain_2021.png",
       "officialSource": "SK Japan / Ajiya (JP)",
       "line": "JP",
       "release": "2021",
@@ -685,34 +665,42 @@
         {
           "member": "Yeji",
           "character": "hatt",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_hatt_jp_ballchain_2021.png",
+          "image": "img/wdzy_hatt_jp_ballchain_2021.png"
         },
         {
           "member": "Lia",
           "character": "lya",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_lya_jp_ballchain_2021.png",
+          "image": "img/wdzy_lya_jp_ballchain_2021.png"
         },
         {
           "member": "Ryujin",
           "character": "tuk",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_tuk_jp_ballchain_2021.png",
+          "image": "img/wdzy_tuk_jp_ballchain_2021.png"
         },
         {
           "member": "Chaeryeong",
           "character": "chung_ee",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_chung_ee_jp_ballchain_2021.png",
+          "image": "img/wdzy_chung_ee_jp_ballchain_2021.png"
         },
         {
           "member": "Yuna",
           "character": "cabbit",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_cabbit_jp_ballchain_2021.png",
+          "image": "img/wdzy_cabbit_jp_ballchain_2021.png"
         }
-      ]
+      ],
+      "productNameZh": "日版挂件",
+      "nameAlias": "日挂",
+      "nameEn": "WDZY PLUSH MASCOT BALL CHAIN",
+      "nameJa": "ぬいぐるみマスコットBC",
+      "company": "SK JAPAN / LINE FRIEND",
+      "price": "1,100 – 1,540 日元（含税）",
+      "description": "约 10–11 cm 迷你挂件（含珠链款与细绳挂环款）",
+      "sourceUrl": "https://hmv.co.jp"
     },
     {
       "id": "wdzy_jp_phone_stand_2021",
@@ -729,7 +717,7 @@
         "jp",
         "phone-stand"
       ],
-      "image": "",
+      "image": "img/wdzy_hatt_jp_cushion_2021.png",
       "officialSource": "SK Japan / Ajiya (JP)",
       "line": "JP",
       "release": "2021",
@@ -738,34 +726,43 @@
         {
           "member": "Yeji",
           "character": "hatt",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_hatt_jp_cushion_2021.png",
+          "image": "img/wdzy_hatt_jp_cushion_2021.png"
         },
         {
           "member": "Lia",
           "character": "lya",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_lya_jp_cushion_2021.png",
+          "image": "img/wdzy_lya_jp_cushion_2021.png"
         },
         {
           "member": "Ryujin",
           "character": "tuk",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_tuk_jp_cushion_2021.png",
+          "image": "img/wdzy_tuk_jp_cushion_2021.png"
         },
         {
           "member": "Chaeryeong",
           "character": "chung_ee",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_chung_ee_jp_cushion_2021.png",
+          "image": "img/wdzy_chung_ee_jp_cushion_2021.png"
         },
         {
           "member": "Yuna",
           "character": "cabbit",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_cabbit_jp_cushion_2021.png",
+          "image": "img/wdzy_cabbit_jp_cushion_2021.png"
         }
-      ]
+      ],
+      "imagePlaceholder": true,
+      "productNameZh": "日版手机支架",
+      "nameAlias": "日手机支架",
+      "nameEn": "WDZY MOBILE PLUSH STAND",
+      "nameJa": "モバイルぬいぐるみスタンド",
+      "company": "LINE FRIEND",
+      "price": "约 2,200 – 2,420 日元",
+      "description": "日版桌面手机支架，头部比例更大，底座结构略有区分",
+      "sourceUrl": "https://shopee.co.id"
     },
     {
       "id": "wdzy_jp_cosmetic_pouch_2021",
@@ -782,7 +779,7 @@
         "jp",
         "cosmetic"
       ],
-      "image": "",
+      "image": "img/wdzy_hatt_jp_pouch_2021.png",
       "officialSource": "SK Japan / Ajiya (JP)",
       "line": "JP",
       "release": "2021",
@@ -790,34 +787,42 @@
         {
           "member": "Yeji",
           "character": "hatt",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_hatt_jp_pouch_2021.png",
+          "image": "img/wdzy_hatt_jp_pouch_2021.png"
         },
         {
           "member": "Lia",
           "character": "lya",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_lya_jp_pouch_2021.png",
+          "image": "img/wdzy_lya_jp_pouch_2021.png"
         },
         {
           "member": "Ryujin",
           "character": "tuk",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_tuk_jp_pouch_2021.png",
+          "image": "img/wdzy_tuk_jp_pouch_2021.png"
         },
         {
           "member": "Chaeryeong",
           "character": "chung_ee",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_chung_ee_jp_pouch_2021.png",
+          "image": "img/wdzy_chung_ee_jp_pouch_2021.png"
         },
         {
           "member": "Yuna",
           "character": "cabbit",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_cabbit_jp_pouch_2021.png",
+          "image": "img/wdzy_cabbit_jp_pouch_2021.png"
         }
-      ]
+      ],
+      "productNameZh": "日版化妆包",
+      "nameAlias": "化妆包",
+      "nameEn": "WDZY PLUSH POUCH",
+      "nameJa": "ぬいぐるみポーチ",
+      "company": "SK JAPAN / LINE FRIEND",
+      "price": "1,760 日元（含税）",
+      "description": "圆形大头拉链收纳包，尺寸比零钱包大一圈、容量更深",
+      "sourceUrl": "https://ebay.com"
     },
     {
       "id": "wdzy_jp_pass_case_2021",
@@ -834,7 +839,7 @@
         "jp",
         "pass-case"
       ],
-      "image": "",
+      "image": "img/wdzy_hatt_jp_pass_case_2021.png",
       "officialSource": "SK Japan / Ajiya (JP)",
       "line": "JP",
       "release": "2021",
@@ -842,34 +847,42 @@
         {
           "member": "Yeji",
           "character": "hatt",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_hatt_jp_pass_case_2021.png",
+          "image": "img/wdzy_hatt_jp_pass_case_2021.png"
         },
         {
           "member": "Lia",
           "character": "lya",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_lya_jp_pass_case_2021.png",
+          "image": "img/wdzy_lya_jp_pass_case_2021.png"
         },
         {
           "member": "Ryujin",
           "character": "tuk",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_tuk_jp_pass_case_2021.png",
+          "image": "img/wdzy_tuk_jp_pass_case_2021.png"
         },
         {
           "member": "Chaeryeong",
           "character": "chung_ee",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_chung_ee_jp_pass_case_2021.png",
+          "image": "img/wdzy_chung_ee_jp_pass_case_2021.png"
         },
         {
           "member": "Yuna",
           "character": "cabbit",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_cabbit_jp_pass_case_2021.png",
+          "image": "img/wdzy_cabbit_jp_pass_case_2021.png"
         }
-      ]
+      ],
+      "productNameZh": "日版通行包",
+      "nameAlias": "通行证包",
+      "nameEn": "WDZY PLUSH PASS CASE",
+      "nameJa": "ぬいぐるみパスケース",
+      "company": "SK JAPAN / LINE FRIEND",
+      "price": "1,760 日元（含税）",
+      "description": "大头毛绒卡套，背面带透明卡窗与伸缩扣可刷交通卡",
+      "sourceUrl": "https://sk-japan.co.jp"
     },
     {
       "id": "wdzy_jp_coin_purse_2021",
@@ -886,7 +899,7 @@
         "jp",
         "purse"
       ],
-      "image": "",
+      "image": "img/wdzy_hatt_jp_cushion_2021.png",
       "officialSource": "SK Japan / Ajiya (JP)",
       "line": "JP",
       "release": "2021",
@@ -895,34 +908,43 @@
         {
           "member": "Yeji",
           "character": "hatt",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_hatt_jp_cushion_2021.png",
+          "image": "img/wdzy_hatt_jp_cushion_2021.png"
         },
         {
           "member": "Lia",
           "character": "lya",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_lya_jp_cushion_2021.png",
+          "image": "img/wdzy_lya_jp_cushion_2021.png"
         },
         {
           "member": "Ryujin",
           "character": "tuk",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_tuk_jp_cushion_2021.png",
+          "image": "img/wdzy_tuk_jp_cushion_2021.png"
         },
         {
           "member": "Chaeryeong",
           "character": "chung_ee",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_chung_ee_jp_cushion_2021.png",
+          "image": "img/wdzy_chung_ee_jp_cushion_2021.png"
         },
         {
           "member": "Yuna",
           "character": "cabbit",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_cabbit_jp_cushion_2021.png",
+          "image": "img/wdzy_cabbit_jp_cushion_2021.png"
         }
-      ]
+      ],
+      "imagePlaceholder": true,
+      "productNameZh": "日版零钱包",
+      "nameAlias": "零钱包",
+      "nameEn": "WDZY FACE COIN POUCH",
+      "nameJa": "フェイスコインポーチ",
+      "company": "SK JAPAN / LINE FRIEND",
+      "price": "约 1,320 – 1,650 日元",
+      "description": "大头造型迷你拉链零钱包，顶部配金属扣环",
+      "sourceUrl": "https://mercari.com"
     },
     {
       "id": "wdzy_jp_drawstring_2021",
@@ -939,7 +961,7 @@
         "jp",
         "drawstring"
       ],
-      "image": "",
+      "image": "img/wdzy_hatt_jp_cushion_2021.png",
       "officialSource": "SK Japan / Ajiya (JP)",
       "line": "JP",
       "release": "2021",
@@ -947,34 +969,43 @@
         {
           "member": "Yeji",
           "character": "hatt",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_hatt_jp_cushion_2021.png",
+          "image": "img/wdzy_hatt_jp_cushion_2021.png"
         },
         {
           "member": "Lia",
           "character": "lya",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_lya_jp_cushion_2021.png",
+          "image": "img/wdzy_lya_jp_cushion_2021.png"
         },
         {
           "member": "Ryujin",
           "character": "tuk",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_tuk_jp_cushion_2021.png",
+          "image": "img/wdzy_tuk_jp_cushion_2021.png"
         },
         {
           "member": "Chaeryeong",
           "character": "chung_ee",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_chung_ee_jp_cushion_2021.png",
+          "image": "img/wdzy_chung_ee_jp_cushion_2021.png"
         },
         {
           "member": "Yuna",
           "character": "cabbit",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_cabbit_jp_cushion_2021.png",
+          "image": "img/wdzy_cabbit_jp_cushion_2021.png"
         }
-      ]
+      ],
+      "imagePlaceholder": true,
+      "productNameZh": "日版束口袋",
+      "nameAlias": "抽绳包",
+      "nameEn": "WDZY PLUSH DRAWSTRING POUCH",
+      "nameJa": "ぬいぐるみ巾着",
+      "company": "LINE FRIEND",
+      "price": "约 1,650 – 1,980 日元",
+      "description": "两侧抽绳收口毛绒小袋，袋身印有角色全脸图案",
+      "sourceUrl": "https://fandom.com"
     },
     {
       "id": "wdzy_jp_eco_bag_2021",
@@ -991,7 +1022,7 @@
         "jp",
         "eco-bag"
       ],
-      "image": "",
+      "image": "img/wdzy_hatt_jp_cushion_2021.png",
       "officialSource": "SK Japan / Ajiya (JP)",
       "line": "JP",
       "release": "2021",
@@ -999,34 +1030,43 @@
         {
           "member": "Yeji",
           "character": "hatt",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_hatt_jp_cushion_2021.png",
+          "image": "img/wdzy_hatt_jp_cushion_2021.png"
         },
         {
           "member": "Lia",
           "character": "lya",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_lya_jp_cushion_2021.png",
+          "image": "img/wdzy_lya_jp_cushion_2021.png"
         },
         {
           "member": "Ryujin",
           "character": "tuk",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_tuk_jp_cushion_2021.png",
+          "image": "img/wdzy_tuk_jp_cushion_2021.png"
         },
         {
           "member": "Chaeryeong",
           "character": "chung_ee",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_chung_ee_jp_cushion_2021.png",
+          "image": "img/wdzy_chung_ee_jp_cushion_2021.png"
         },
         {
           "member": "Yuna",
           "character": "cabbit",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_cabbit_jp_cushion_2021.png",
+          "image": "img/wdzy_cabbit_jp_cushion_2021.png"
         }
-      ]
+      ],
+      "imagePlaceholder": true,
+      "productNameZh": "日版环保包",
+      "nameAlias": "环保包",
+      "nameEn": "WDZY ECO BAG WITH PLUSH CASE",
+      "nameJa": "ぬいぐるみケース付きエコバッグ",
+      "company": "SK JAPAN / LINE FRIEND",
+      "price": "约 1,980 – 2,420 日元",
+      "description": "大头毛绒收纳袋挂件，拉开拉链可取出内置折叠购物袋",
+      "sourceUrl": "https://mercari.com"
     },
     {
       "id": "wdzy_sega_pillow_2022",
@@ -1044,7 +1084,7 @@
         "sega",
         "pillow"
       ],
-      "image": "",
+      "image": "img/wdzy_sega_heart_cushion_2022.png",
       "officialSource": "SEGA UFO Catcher prize, 2022-11-11",
       "line": "SEGA",
       "release": "2022-11-11",
@@ -1053,34 +1093,35 @@
         {
           "member": "Yeji",
           "character": "hatt",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_sega_heart_cushion_2022.png",
+          "image": "img/wdzy_sega_heart_cushion_2022.png"
         },
         {
           "member": "Lia",
           "character": "lya",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_sega_heart_cushion_2022.png",
+          "image": "img/wdzy_sega_heart_cushion_2022.png"
         },
         {
           "member": "Ryujin",
           "character": "tuk",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_sega_heart_cushion_2022.png",
+          "image": "img/wdzy_sega_heart_cushion_2022.png"
         },
         {
           "member": "Chaeryeong",
           "character": "chung_ee",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_sega_heart_cushion_2022.png",
+          "image": "img/wdzy_sega_heart_cushion_2022.png"
         },
         {
           "member": "Yuna",
           "character": "cabbit",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_sega_heart_cushion_2022.png",
+          "image": "img/wdzy_sega_heart_cushion_2022.png"
         }
-      ]
+      ],
+      "productNameZh": "娃娃机抱枕"
     },
     {
       "id": "wdzy_sega_cosmetic_2022",
@@ -1098,7 +1139,7 @@
         "sega",
         "cosmetic"
       ],
-      "image": "",
+      "image": "img/wdzy_hatt_jp_cushion_2021.png",
       "officialSource": "SEGA UFO Catcher prize, 2022-11-11",
       "line": "SEGA",
       "release": "2022-11-11",
@@ -1107,34 +1148,214 @@
         {
           "member": "Yeji",
           "character": "hatt",
-          "filename": "wdzy_hatt_plush_2021.png",
-          "image": "img/wdzy_hatt_plush_2021.png"
+          "filename": "wdzy_hatt_jp_cushion_2021.png",
+          "image": "img/wdzy_hatt_jp_cushion_2021.png"
         },
         {
           "member": "Lia",
           "character": "lya",
-          "filename": "wdzy_lya_plush_2021.png",
-          "image": "img/wdzy_lya_plush_2021.png"
+          "filename": "wdzy_lya_jp_cushion_2021.png",
+          "image": "img/wdzy_lya_jp_cushion_2021.png"
         },
         {
           "member": "Ryujin",
           "character": "tuk",
-          "filename": "wdzy_tuk_plush_2021.png",
-          "image": "img/wdzy_tuk_plush_2021.png"
+          "filename": "wdzy_tuk_jp_cushion_2021.png",
+          "image": "img/wdzy_tuk_jp_cushion_2021.png"
         },
         {
           "member": "Chaeryeong",
           "character": "chung_ee",
-          "filename": "wdzy_chung_ee_plush_2021.png",
-          "image": "img/wdzy_chung_ee_plush_2021.png"
+          "filename": "wdzy_chung_ee_jp_cushion_2021.png",
+          "image": "img/wdzy_chung_ee_jp_cushion_2021.png"
         },
         {
           "member": "Yuna",
           "character": "cabbit",
-          "filename": "wdzy_cabbit_plush_2021.png",
-          "image": "img/wdzy_cabbit_plush_2021.png"
+          "filename": "wdzy_cabbit_jp_cushion_2021.png",
+          "image": "img/wdzy_cabbit_jp_cushion_2021.png"
         }
-      ]
+      ],
+      "imagePlaceholder": true,
+      "productNameZh": "娃娃机化妆包"
+    },
+    {
+      "id": "wdzy_jp_flat_pouch_2021",
+      "series": "WDZY",
+      "collection": "WDZY Japan (SK Japan) 2021",
+      "year": 2021,
+      "category": "Pouch",
+      "productName": "Flat Plush Pouch",
+      "region": [
+        "JP"
+      ],
+      "members": [
+        {
+          "member": "Yeji",
+          "character": "HATT",
+          "filename": "wdzy_hatt_jp_cushion_2021.png",
+          "image": "img/wdzy_hatt_jp_cushion_2021.png"
+        },
+        {
+          "member": "Lia",
+          "character": "LYA",
+          "filename": "wdzy_lya_jp_cushion_2021.png",
+          "image": "img/wdzy_lya_jp_cushion_2021.png"
+        },
+        {
+          "member": "Ryujin",
+          "character": "TUK",
+          "filename": "wdzy_tuk_jp_cushion_2021.png",
+          "image": "img/wdzy_tuk_jp_cushion_2021.png"
+        },
+        {
+          "member": "Chaeryeong",
+          "character": "CHUNG_EE",
+          "filename": "wdzy_chung_ee_jp_cushion_2021.png",
+          "image": "img/wdzy_chung_ee_jp_cushion_2021.png"
+        },
+        {
+          "member": "Yuna",
+          "character": "CABBIT",
+          "filename": "wdzy_cabbit_jp_cushion_2021.png",
+          "image": "img/wdzy_cabbit_jp_cushion_2021.png"
+        }
+      ],
+      "status": "discontinued",
+      "tags": [
+        "pouch",
+        "japan"
+      ],
+      "image": "img/wdzy_hatt_jp_cushion_2021.png",
+      "officialSource": "SK JAPAN / LINE FRIEND",
+      "line": "JP",
+      "imagePlaceholder": true,
+      "productNameZh": "长方形化妆包",
+      "nameAlias": "方形化妆包",
+      "nameEn": "WDZY FLAT PLUSH POUCH",
+      "nameJa": "フラットぬいぐるみポーチ",
+      "company": "SK JAPAN / LINE FRIEND",
+      "price": "约 1,760 – 2,200 日元",
+      "description": "横向长方体毛绒拉链笔袋/化妆包，正面刺绣五官",
+      "sourceUrl": "https://rakuten.co.jp"
+    },
+    {
+      "id": "wdzy_jp_tissue_cover_2021",
+      "series": "WDZY",
+      "collection": "WDZY Japan (SK Japan) 2021",
+      "year": 2021,
+      "category": "Tissue Cover",
+      "productName": "Plush Tissue Box Cover",
+      "region": [
+        "JP"
+      ],
+      "members": [
+        {
+          "member": "Yeji",
+          "character": "HATT",
+          "filename": "wdzy_hatt_jp_cushion_2021.png",
+          "image": "img/wdzy_hatt_jp_cushion_2021.png"
+        },
+        {
+          "member": "Lia",
+          "character": "LYA",
+          "filename": "wdzy_lya_jp_cushion_2021.png",
+          "image": "img/wdzy_lya_jp_cushion_2021.png"
+        },
+        {
+          "member": "Ryujin",
+          "character": "TUK",
+          "filename": "wdzy_tuk_jp_cushion_2021.png",
+          "image": "img/wdzy_tuk_jp_cushion_2021.png"
+        },
+        {
+          "member": "Chaeryeong",
+          "character": "CHUNG_EE",
+          "filename": "wdzy_chung_ee_jp_cushion_2021.png",
+          "image": "img/wdzy_chung_ee_jp_cushion_2021.png"
+        },
+        {
+          "member": "Yuna",
+          "character": "CABBIT",
+          "filename": "wdzy_cabbit_jp_cushion_2021.png",
+          "image": "img/wdzy_cabbit_jp_cushion_2021.png"
+        }
+      ],
+      "status": "discontinued",
+      "tags": [
+        "home",
+        "japan"
+      ],
+      "image": "img/wdzy_hatt_jp_cushion_2021.png",
+      "officialSource": "LINE FRIEND",
+      "line": "JP",
+      "imagePlaceholder": true,
+      "productNameZh": "纸巾盒",
+      "nameEn": "WDZY PLUSH TISSUE BOX COVER",
+      "nameJa": "ぬいぐるみティッシュカバー",
+      "company": "LINE FRIEND",
+      "price": "约 2,750 – 3,300 日元",
+      "description": "毛绒角色立体大头抽纸盒套",
+      "sourceUrl": "https://fandom.com"
+    },
+    {
+      "id": "wdzy_jp_pom_pom_keyring_2021",
+      "series": "WDZY",
+      "collection": "WDZY Japan (SK Japan) 2021",
+      "year": 2021,
+      "category": "Keyring",
+      "productName": "Fur Pom-Pom Keyring",
+      "region": [
+        "JP"
+      ],
+      "members": [
+        {
+          "member": "Yeji",
+          "character": "HATT",
+          "filename": "wdzy_hatt_jp_cushion_2021.png",
+          "image": "img/wdzy_hatt_jp_cushion_2021.png"
+        },
+        {
+          "member": "Lia",
+          "character": "LYA",
+          "filename": "wdzy_lya_jp_cushion_2021.png",
+          "image": "img/wdzy_lya_jp_cushion_2021.png"
+        },
+        {
+          "member": "Ryujin",
+          "character": "TUK",
+          "filename": "wdzy_tuk_jp_cushion_2021.png",
+          "image": "img/wdzy_tuk_jp_cushion_2021.png"
+        },
+        {
+          "member": "Chaeryeong",
+          "character": "CHUNG_EE",
+          "filename": "wdzy_chung_ee_jp_cushion_2021.png",
+          "image": "img/wdzy_chung_ee_jp_cushion_2021.png"
+        },
+        {
+          "member": "Yuna",
+          "character": "CABBIT",
+          "filename": "wdzy_cabbit_jp_cushion_2021.png",
+          "image": "img/wdzy_cabbit_jp_cushion_2021.png"
+        }
+      ],
+      "status": "discontinued",
+      "tags": [
+        "keyring",
+        "japan"
+      ],
+      "image": "img/wdzy_hatt_jp_cushion_2021.png",
+      "officialSource": "LINE FRIEND",
+      "line": "JP",
+      "imagePlaceholder": true,
+      "productNameZh": "联名钥匙扣",
+      "nameEn": "WDZY FUR POM-POM KEYRING",
+      "nameJa": "ファーチャームキーホルダー",
+      "company": "LINE FRIEND",
+      "price": "约 1,650 – 1,980 日元",
+      "description": "毛绒球（Pom-pom）搭配角色金属吊牌与挂扣",
+      "sourceUrl": "https://fandom.com"
     }
   ],
   "twinzy": [
@@ -1144,7 +1365,9 @@
       "collection": "BORN TO BE",
       "year": 2024,
       "category": "Plush",
-      "productName": "Original Plush",
+      "productName": "Plush Original Ver.",
+      "productNameZh": "常规款大娃",
+      "description": "二巡《BORN TO BE》首发；约 20 cm 坐立标准大娃（2025 年 9 月再贩）",
       "region": [
         "KR"
       ],
@@ -1153,48 +1376,65 @@
           "member": "Yeji",
           "twinzyName": "KKengEE",
           "filename": "twinzy_kkengee_original_plush_2024.png",
-          "image": "img/twinzy_kkengee_original_plush_2024.png"
+          "image": "img/twinzy_kkengee_original_plush_2024.png",
+          "backFilename": "twinzy_kkengee_original_plush_2024_back.png",
+          "backImage": "img/twinzy_kkengee_original_plush_2024_back.png"
         },
         {
           "member": "Lia",
           "twinzyName": "Li-Li",
           "filename": "twinzy_lili_original_plush_2024.png",
-          "image": "img/twinzy_lili_original_plush_2024.png"
+          "image": "img/twinzy_lili_original_plush_2024.png",
+          "backFilename": "twinzy_lili_original_plush_2024_back.png",
+          "backImage": "img/twinzy_lili_original_plush_2024_back.png"
         },
         {
           "member": "Ryujin",
           "twinzyName": "RyuJJi",
           "filename": "twinzy_ryujji_original_plush_2024.png",
-          "image": "img/twinzy_ryujji_original_plush_2024.png"
+          "image": "img/twinzy_ryujji_original_plush_2024.png",
+          "backFilename": "twinzy_ryujji_original_plush_2024_back.png",
+          "backImage": "img/twinzy_ryujji_original_plush_2024_back.png"
         },
         {
           "member": "Chaeryeong",
           "twinzyName": "RyeoWoo",
           "filename": "twinzy_ryeowoo_original_plush_2024.png",
-          "image": "img/twinzy_ryeowoo_original_plush_2024.png"
+          "image": "img/twinzy_ryeowoo_original_plush_2024.png",
+          "backFilename": "twinzy_ryeowoo_original_plush_2024_back.png",
+          "backImage": "img/twinzy_ryeowoo_original_plush_2024_back.png"
         },
         {
           "member": "Yuna",
           "twinzyName": "NAong",
           "filename": "twinzy_naong_original_plush_2024.png",
-          "image": "img/twinzy_naong_original_plush_2024.png"
+          "image": "img/twinzy_naong_original_plush_2024.png",
+          "backFilename": "twinzy_naong_original_plush_2024_back.png",
+          "backImage": "img/twinzy_naong_original_plush_2024_back.png"
         }
       ],
-      "status": "discontinued",
+      "status": "restocked",
       "tags": [
         "plush",
-        "core"
+        "core",
+        "tour"
       ],
       "image": "img/twinzy_kkengee_original_plush_2024.png",
-      "officialSource": "ITZY MD"
+      "size": "约 20 cm",
+      "release": "2024 年 2 月预售（6 月出货）；2025 年 9 月再贩",
+      "price": "约 32,000 – 35,000 韩元（海外平台约 $23–$40）",
+      "officialSource": "Music Plaza",
+      "sourceUrl": "https://www.musicplaza.com/products/itzy-born-to-be-twinzy-plush-original-ver"
     },
     {
       "id": "twinzy_mini_plush_2024",
       "series": "TWINZY",
       "collection": "BORN TO BE",
       "year": 2024,
-      "category": "Plush",
-      "productName": "Mini Plush",
+      "category": "Keyring",
+      "productName": "Plush Mini Ver.",
+      "productNameZh": "迷你款挂件",
+      "description": "二巡首发、三期快闪再贩；约 10–12 cm 缩小版珠链挂件",
       "region": [
         "KR"
       ],
@@ -1203,48 +1443,66 @@
           "member": "Yeji",
           "twinzyName": "KKengEE",
           "filename": "twinzy_kkengee_mini_plush_2024.png",
-          "image": "img/twinzy_kkengee_mini_plush_2024.png"
+          "image": "img/twinzy_kkengee_mini_plush_2024.png",
+          "backFilename": "twinzy_kkengee_mini_plush_2024_back.png",
+          "backImage": "img/twinzy_kkengee_mini_plush_2024_back.png"
         },
         {
           "member": "Lia",
           "twinzyName": "Li-Li",
           "filename": "twinzy_lili_mini_plush_2024.png",
-          "image": "img/twinzy_lili_mini_plush_2024.png"
+          "image": "img/twinzy_lili_mini_plush_2024.png",
+          "backFilename": "twinzy_lili_mini_plush_2024_back.png",
+          "backImage": "img/twinzy_lili_mini_plush_2024_back.png"
         },
         {
           "member": "Ryujin",
           "twinzyName": "RyuJJi",
           "filename": "twinzy_ryujji_mini_plush_2024.png",
-          "image": "img/twinzy_ryujji_mini_plush_2024.png"
+          "image": "img/twinzy_ryujji_mini_plush_2024.png",
+          "backFilename": "twinzy_ryujji_mini_plush_2024_back.png",
+          "backImage": "img/twinzy_ryujji_mini_plush_2024_back.png"
         },
         {
           "member": "Chaeryeong",
           "twinzyName": "RyeoWoo",
           "filename": "twinzy_ryeowoo_mini_plush_2024.png",
-          "image": "img/twinzy_ryeowoo_mini_plush_2024.png"
+          "image": "img/twinzy_ryeowoo_mini_plush_2024.png",
+          "backFilename": "twinzy_ryeowoo_mini_plush_2024_back.png",
+          "backImage": "img/twinzy_ryeowoo_mini_plush_2024_back.png"
         },
         {
           "member": "Yuna",
           "twinzyName": "NAong",
           "filename": "twinzy_naong_mini_plush_2024.png",
-          "image": "img/twinzy_naong_mini_plush_2024.png"
+          "image": "img/twinzy_naong_mini_plush_2024.png",
+          "backFilename": "twinzy_naong_mini_plush_2024_back.png",
+          "backImage": "img/twinzy_naong_mini_plush_2024_back.png"
         }
       ],
-      "status": "discontinued",
+      "status": "restocked",
       "tags": [
         "plush",
-        "mini"
+        "mini",
+        "keyring",
+        "tour"
       ],
       "image": "img/twinzy_kkengee_mini_plush_2024.png",
-      "officialSource": "ITZY MD"
+      "size": "约 10–12 cm",
+      "release": "2024 年 2 月（2025 年 1 月再贩）",
+      "price": "约 20,000 – 22,000 韩元（海外平台约 $26–$30）",
+      "officialSource": "InterAsia",
+      "sourceUrl": "https://www.interasia.co.kr/itzy-twinzy-plush-mini-ver-midzy-s-cells-li-li/"
     },
     {
-      "id": "twinzy_onair_plush_2025",
+      "id": "twinzy_lying_plush_2024",
       "series": "TWINZY",
-      "collection": "ON AIR POP-UP",
-      "year": 2025,
+      "collection": "2024 FAN MEETING",
+      "year": 2024,
       "category": "Plush",
-      "productName": "ON AIR Plush",
+      "productName": "Lying Plush",
+      "productNameZh": "趴姿暖手/微波暖暖包娃",
+      "description": "2024 年 Fan Meeting 周边；趴卧造型功能型毛绒抱枕/暖手娃",
       "region": [
         "KR"
       ],
@@ -1252,49 +1510,231 @@
         {
           "member": "Yeji",
           "twinzyName": "KKengEE",
-          "filename": "twinzy_kkengee_onair_2025.png",
-          "image": "img/twinzy_kkengee_onair_2025.png"
+          "filename": "twinzy_kkengee_picket_case_2024.png",
+          "image": "img/twinzy_kkengee_picket_case_2024.png"
         },
         {
           "member": "Lia",
           "twinzyName": "Li-Li",
-          "filename": "twinzy_lili_onair_2025.png",
-          "image": "img/twinzy_lili_onair_2025.png"
+          "filename": "twinzy_lili_picket_case_2024.png",
+          "image": "img/twinzy_lili_picket_case_2024.png"
         },
         {
           "member": "Ryujin",
           "twinzyName": "RyuJJi",
-          "filename": "twinzy_ryujji_onair_2025.png",
-          "image": "img/twinzy_ryujji_onair_2025.png"
+          "filename": "twinzy_ryujji_picket_case_2024.png",
+          "image": "img/twinzy_ryujji_picket_case_2024.png"
         },
         {
           "member": "Chaeryeong",
           "twinzyName": "RyeoWoo",
-          "filename": "twinzy_ryeowoo_onair_2025.png",
-          "image": "img/twinzy_ryeowoo_onair_2025.png"
+          "filename": "twinzy_ryeowoo_picket_case_2024.png",
+          "image": "img/twinzy_ryeowoo_picket_case_2024.png"
         },
         {
           "member": "Yuna",
           "twinzyName": "NAong",
-          "filename": "twinzy_naong_onair_2025.png",
-          "image": "img/twinzy_naong_onair_2025.png"
+          "filename": "twinzy_naong_picket_case_2024.png",
+          "image": "img/twinzy_naong_picket_case_2024.png"
         }
       ],
       "status": "limited",
       "tags": [
-        "popup",
-        "plush"
+        "plush",
+        "fanmeeting",
+        "warmer"
       ],
-      "image": "img/twinzy_kkengee_onair_2025.png",
-      "officialSource": "ITZY POP-UP"
+      "image": "img/twinzy_kkengee_picket_case_2024.png",
+      "release": "2024 年下半年",
+      "price": "约 35,000 – 38,000 韩元",
+      "officialSource": "K PLACE",
+      "sourceUrl": "https://kplaceshop.com/collections/itzy-twinzy-official-merch",
+      "imagePlaceholder": true
     },
     {
-      "id": "twinzy_tunnelvision_plush_2025",
+      "id": "twinzy_keyring_sitting_2025",
+      "series": "TWINZY",
+      "collection": "MIDZY'S CELLS POP-UP",
+      "year": 2025,
+      "category": "Keyring",
+      "productName": "Plush Keyring Sitting Ver.",
+      "productNameZh": "原色坐姿挂件",
+      "description": "「MIDZY'S CELLS」快闪及日巡款；约 11 cm 乖巧坐姿挂饰",
+      "region": [
+        "KR",
+        "JP"
+      ],
+      "members": [
+        {
+          "member": "Yeji",
+          "twinzyName": "KKengEE",
+          "filename": "twinzy_kkengee_picket_case_2024.png",
+          "image": "img/twinzy_kkengee_picket_case_2024.png"
+        },
+        {
+          "member": "Lia",
+          "twinzyName": "Li-Li",
+          "filename": "twinzy_lili_picket_case_2024.png",
+          "image": "img/twinzy_lili_picket_case_2024.png"
+        },
+        {
+          "member": "Ryujin",
+          "twinzyName": "RyuJJi",
+          "filename": "twinzy_ryujji_picket_case_2024.png",
+          "image": "img/twinzy_ryujji_picket_case_2024.png"
+        },
+        {
+          "member": "Chaeryeong",
+          "twinzyName": "RyeoWoo",
+          "filename": "twinzy_ryeowoo_picket_case_2024.png",
+          "image": "img/twinzy_ryeowoo_picket_case_2024.png"
+        },
+        {
+          "member": "Yuna",
+          "twinzyName": "NAong",
+          "filename": "twinzy_naong_picket_case_2024.png",
+          "image": "img/twinzy_naong_picket_case_2024.png"
+        }
+      ],
+      "status": "limited",
+      "tags": [
+        "plush",
+        "keyring",
+        "popup"
+      ],
+      "image": "img/twinzy_kkengee_picket_case_2024.png",
+      "size": "约 11 cm",
+      "release": "2025 年 1 月",
+      "price": "约 20,000 – 22,000 韩元（海外平台约 $22–$24）",
+      "officialSource": "InterAsia",
+      "sourceUrl": "https://www.interasia.co.kr/itzy-twinzy-plush-keyring-sitting-ver-midzy-s-cells-li-li/",
+      "imagePlaceholder": true
+    },
+    {
+      "id": "twinzy_hello_kitty_bag_charm_2025",
+      "series": "TWINZY",
+      "collection": "TWINZY × HELLO KITTY",
+      "year": 2025,
+      "category": "Bag Charm",
+      "productName": "HELLO KITTY Bag Charm",
+      "productNameZh": "联名吊饰",
+      "description": "角色佩戴凯蒂猫蝴蝶结变装造型毛绒挂件",
+      "region": [
+        "KR"
+      ],
+      "members": [
+        {
+          "member": "Yeji",
+          "twinzyName": "KKengEE",
+          "filename": "twinzy_kkengee_picket_case_2024.png",
+          "image": "img/twinzy_kkengee_picket_case_2024.png"
+        },
+        {
+          "member": "Lia",
+          "twinzyName": "Li-Li",
+          "filename": "twinzy_lili_picket_case_2024.png",
+          "image": "img/twinzy_lili_picket_case_2024.png"
+        },
+        {
+          "member": "Ryujin",
+          "twinzyName": "RyuJJi",
+          "filename": "twinzy_ryujji_picket_case_2024.png",
+          "image": "img/twinzy_ryujji_picket_case_2024.png"
+        },
+        {
+          "member": "Chaeryeong",
+          "twinzyName": "RyeoWoo",
+          "filename": "twinzy_ryeowoo_picket_case_2024.png",
+          "image": "img/twinzy_ryeowoo_picket_case_2024.png"
+        },
+        {
+          "member": "Yuna",
+          "twinzyName": "NAong",
+          "filename": "twinzy_naong_picket_case_2024.png",
+          "image": "img/twinzy_naong_picket_case_2024.png"
+        }
+      ],
+      "status": "limited",
+      "tags": [
+        "plush",
+        "bag charm",
+        "collab"
+      ],
+      "image": "img/twinzy_kkengee_picket_case_2024.png",
+      "release": "2025 年",
+      "price": "约 25,000 – 28,000 韩元",
+      "officialSource": "K PLACE",
+      "sourceUrl": "https://kplaceshop.com/collections/itzy-twinzy-official-merch",
+      "imagePlaceholder": true
+    },
+    {
+      "id": "twinzy_micro_plush_2025",
+      "series": "TWINZY",
+      "collection": "4th FAN MEETING ON AIR",
+      "year": 2025,
+      "category": "Keyring",
+      "productName": "Plush Micro Ver.",
+      "productNameZh": "超迷你手指挂件",
+      "description": "四期 Fan Meeting「ON AIR」；约 7–8 cm 豆丁尺寸挂件（同期出 Track 娃衣）",
+      "region": [
+        "KR"
+      ],
+      "members": [
+        {
+          "member": "Yeji",
+          "twinzyName": "KKengEE",
+          "filename": "twinzy_kkengee_picket_case_2024.png",
+          "image": "img/twinzy_kkengee_picket_case_2024.png"
+        },
+        {
+          "member": "Lia",
+          "twinzyName": "Li-Li",
+          "filename": "twinzy_lili_picket_case_2024.png",
+          "image": "img/twinzy_lili_picket_case_2024.png"
+        },
+        {
+          "member": "Ryujin",
+          "twinzyName": "RyuJJi",
+          "filename": "twinzy_ryujji_picket_case_2024.png",
+          "image": "img/twinzy_ryujji_picket_case_2024.png"
+        },
+        {
+          "member": "Chaeryeong",
+          "twinzyName": "RyeoWoo",
+          "filename": "twinzy_ryeowoo_picket_case_2024.png",
+          "image": "img/twinzy_ryeowoo_picket_case_2024.png"
+        },
+        {
+          "member": "Yuna",
+          "twinzyName": "NAong",
+          "filename": "twinzy_naong_picket_case_2024.png",
+          "image": "img/twinzy_naong_picket_case_2024.png"
+        }
+      ],
+      "status": "limited",
+      "tags": [
+        "plush",
+        "micro",
+        "keyring",
+        "fanmeeting"
+      ],
+      "image": "img/twinzy_kkengee_picket_case_2024.png",
+      "size": "约 7–8 cm",
+      "release": "2025 年 12 月预售（2026 年 1 月出货）",
+      "price": "约 18,000 韩元（海外平台约 $15–$21）",
+      "officialSource": "K PLACE",
+      "sourceUrl": "https://kplaceshop.com/products/itzy-twinzy-plush-micro-ver-the-4th-fan-meeting-on-air-official-md",
+      "imagePlaceholder": true
+    },
+    {
+      "id": "twinzy_sitting_plush_2026",
       "series": "TWINZY",
       "collection": "TUNNEL VISION",
-      "year": 2025,
+      "year": 2026,
       "category": "Plush",
-      "productName": "Tour Plush",
+      "productName": "Plush Sitting Ver.",
+      "productNameZh": "三巡坐姿黑娃",
+      "description": "三巡《TUNNEL VISION》；约 13–13.5 cm 暗黑酷炫造型坐姿公仔",
       "region": [
         "KR"
       ],
@@ -1302,41 +1742,403 @@
         {
           "member": "Yeji",
           "twinzyName": "KKengEE",
-          "filename": "twinzy_kkengee_tour_2025.png",
-          "image": "img/twinzy_kkengee_tour_2025.png"
+          "filename": "twinzy_kkengee_picket_case_2024.png",
+          "image": "img/twinzy_kkengee_picket_case_2024.png"
         },
         {
           "member": "Lia",
           "twinzyName": "Li-Li",
-          "filename": "twinzy_lili_tour_2025.png",
-          "image": "img/twinzy_lili_tour_2025.png"
+          "filename": "twinzy_lili_picket_case_2024.png",
+          "image": "img/twinzy_lili_picket_case_2024.png"
         },
         {
           "member": "Ryujin",
           "twinzyName": "RyuJJi",
-          "filename": "twinzy_ryujji_tour_2025.png",
-          "image": "img/twinzy_ryujji_tour_2025.png"
+          "filename": "twinzy_ryujji_picket_case_2024.png",
+          "image": "img/twinzy_ryujji_picket_case_2024.png"
         },
         {
           "member": "Chaeryeong",
           "twinzyName": "RyeoWoo",
-          "filename": "twinzy_ryeowoo_tour_2025.png",
-          "image": "img/twinzy_ryeowoo_tour_2025.png"
+          "filename": "twinzy_ryeowoo_picket_case_2024.png",
+          "image": "img/twinzy_ryeowoo_picket_case_2024.png"
         },
         {
           "member": "Yuna",
           "twinzyName": "NAong",
-          "filename": "twinzy_naong_tour_2025.png",
-          "image": "img/twinzy_naong_tour_2025.png"
+          "filename": "twinzy_naong_picket_case_2024.png",
+          "image": "img/twinzy_naong_picket_case_2024.png"
+        }
+      ],
+      "status": "released",
+      "tags": [
+        "plush",
+        "tour",
+        "black"
+      ],
+      "image": "img/twinzy_kkengee_picket_case_2024.png",
+      "size": "约 13–13.5 cm",
+      "release": "2026 年 2 月预售（5 月出货）",
+      "price": "32,000 韩元（海外平台约 $22–$28）",
+      "officialSource": "Ktown4u",
+      "sourceUrl": "https://www.ktown4u.com/iteminfo?goods_no=157284",
+      "imagePlaceholder": true
+    },
+    {
+      "id": "twinzy_ball_keyring_2026",
+      "series": "TWINZY",
+      "collection": "TUNNEL VISION",
+      "year": 2026,
+      "category": "Keyring",
+      "productName": "Ball Keyring",
+      "productNameZh": "毛绒球形钥匙圈",
+      "description": "三巡《TUNNEL VISION》；约 7×7 cm 圆滚滚球形毛绒挂件",
+      "region": [
+        "KR"
+      ],
+      "members": [
+        {
+          "member": "Yeji",
+          "twinzyName": "KKengEE",
+          "filename": "twinzy_kkengee_picket_case_2024.png",
+          "image": "img/twinzy_kkengee_picket_case_2024.png"
+        },
+        {
+          "member": "Lia",
+          "twinzyName": "Li-Li",
+          "filename": "twinzy_lili_picket_case_2024.png",
+          "image": "img/twinzy_lili_picket_case_2024.png"
+        },
+        {
+          "member": "Ryujin",
+          "twinzyName": "RyuJJi",
+          "filename": "twinzy_ryujji_picket_case_2024.png",
+          "image": "img/twinzy_ryujji_picket_case_2024.png"
+        },
+        {
+          "member": "Chaeryeong",
+          "twinzyName": "RyeoWoo",
+          "filename": "twinzy_ryeowoo_picket_case_2024.png",
+          "image": "img/twinzy_ryeowoo_picket_case_2024.png"
+        },
+        {
+          "member": "Yuna",
+          "twinzyName": "NAong",
+          "filename": "twinzy_naong_picket_case_2024.png",
+          "image": "img/twinzy_naong_picket_case_2024.png"
+        }
+      ],
+      "status": "released",
+      "tags": [
+        "plush",
+        "keyring",
+        "tour"
+      ],
+      "image": "img/twinzy_kkengee_picket_case_2024.png",
+      "size": "约 7×7 cm",
+      "release": "2026 年 2 月预售（5 月出货）",
+      "price": "17,000 韩元（海外平台约 $14–$18）",
+      "officialSource": "Ktown4u",
+      "sourceUrl": "https://www.ktown4u.com/iteminfo?goods_no=157287",
+      "imagePlaceholder": true
+    },
+    {
+      "id": "twinzy_secret_face_keyring_2026",
+      "series": "TWINZY",
+      "collection": "TUNNEL VISION",
+      "year": 2026,
+      "category": "Keyring",
+      "productName": "Secret Face Keyring",
+      "productNameZh": "大头盲盒钥匙圈",
+      "description": "三巡《TUNNEL VISION》；约 6×6 cm 盲盒（5 黑 + 5 原色共 10 款随机）",
+      "region": [
+        "KR"
+      ],
+      "members": [
+        {
+          "member": "Yeji",
+          "twinzyName": "KKengEE",
+          "filename": "twinzy_kkengee_picket_case_2024.png",
+          "image": "img/twinzy_kkengee_picket_case_2024.png"
+        },
+        {
+          "member": "Lia",
+          "twinzyName": "Li-Li",
+          "filename": "twinzy_lili_picket_case_2024.png",
+          "image": "img/twinzy_lili_picket_case_2024.png"
+        },
+        {
+          "member": "Ryujin",
+          "twinzyName": "RyuJJi",
+          "filename": "twinzy_ryujji_picket_case_2024.png",
+          "image": "img/twinzy_ryujji_picket_case_2024.png"
+        },
+        {
+          "member": "Chaeryeong",
+          "twinzyName": "RyeoWoo",
+          "filename": "twinzy_ryeowoo_picket_case_2024.png",
+          "image": "img/twinzy_ryeowoo_picket_case_2024.png"
+        },
+        {
+          "member": "Yuna",
+          "twinzyName": "NAong",
+          "filename": "twinzy_naong_picket_case_2024.png",
+          "image": "img/twinzy_naong_picket_case_2024.png"
+        }
+      ],
+      "status": "released",
+      "tags": [
+        "keyring",
+        "blind box",
+        "tour"
+      ],
+      "image": "img/twinzy_kkengee_picket_case_2024.png",
+      "size": "约 6×6 cm",
+      "release": "2026 年 2 月预售（5 月出货）",
+      "price": "14,000 韩元（海外平台约 $12–$15）",
+      "officialSource": "eBay 盲盒实拍图",
+      "imagePlaceholder": true
+    },
+    {
+      "id": "twinzy_baby_sitting_bag_charm_2026",
+      "series": "TWINZY",
+      "collection": "TUNNEL VISION JAPAN / ROLL THE WORLD",
+      "year": 2026,
+      "category": "Bag Charm",
+      "line": "JP",
+      "productName": "Baby Sitting Bag Charm",
+      "productNameZh": "宝宝坐姿挂件",
+      "description": "三巡日巡及「ROLL THE WORLD」快闪限定；约 8.3 cm 宝宝坐姿挂饰",
+      "region": [
+        "JP"
+      ],
+      "members": [
+        {
+          "member": "Yeji",
+          "twinzyName": "KKengEE",
+          "filename": "twinzy_kkengee_baby_sitting_charm_2026.png",
+          "image": "img/twinzy_kkengee_baby_sitting_charm_2026.png",
+          "backFilename": "twinzy_kkengee_baby_sitting_charm_2026_back.png",
+          "backImage": "img/twinzy_kkengee_baby_sitting_charm_2026_back.png"
+        },
+        {
+          "member": "Lia",
+          "twinzyName": "Li-Li",
+          "filename": "twinzy_lili_baby_sitting_charm_2026.png",
+          "image": "img/twinzy_lili_baby_sitting_charm_2026.png",
+          "backFilename": "twinzy_lili_baby_sitting_charm_2026_back.png",
+          "backImage": "img/twinzy_lili_baby_sitting_charm_2026_back.png"
+        },
+        {
+          "member": "Ryujin",
+          "twinzyName": "RyuJJi",
+          "filename": "twinzy_ryujji_baby_sitting_charm_2026.png",
+          "image": "img/twinzy_ryujji_baby_sitting_charm_2026.png",
+          "backFilename": "twinzy_ryujji_baby_sitting_charm_2026_back.png",
+          "backImage": "img/twinzy_ryujji_baby_sitting_charm_2026_back.png"
+        },
+        {
+          "member": "Chaeryeong",
+          "twinzyName": "RyeoWoo",
+          "filename": "twinzy_ryeowoo_baby_sitting_charm_2026.png",
+          "image": "img/twinzy_ryeowoo_baby_sitting_charm_2026.png",
+          "backFilename": "twinzy_ryeowoo_baby_sitting_charm_2026_back.png",
+          "backImage": "img/twinzy_ryeowoo_baby_sitting_charm_2026_back.png"
+        },
+        {
+          "member": "Yuna",
+          "twinzyName": "NAong",
+          "filename": "twinzy_naong_baby_sitting_charm_2026.png",
+          "image": "img/twinzy_naong_baby_sitting_charm_2026.png",
+          "backFilename": "twinzy_naong_baby_sitting_charm_2026_back.png",
+          "backImage": "img/twinzy_naong_baby_sitting_charm_2026_back.png"
         }
       ],
       "status": "limited",
       "tags": [
+        "plush",
+        "bag charm",
         "tour",
-        "plush"
+        "popup"
       ],
-      "image": "img/twinzy_kkengee_tour_2025.png",
-      "officialSource": "ITZY TOUR MD"
+      "image": "img/twinzy_kkengee_baby_sitting_charm_2026.png",
+      "size": "约 8.3 cm",
+      "release": "2026 年 5 月 – 12 月",
+      "price": "2,600 日元（约 23,000 韩元）",
+      "officialSource": "JYP JAPAN",
+      "sourceUrl": "https://jypj-store.com/en/products/iz26-tnl-0047"
+    },
+    {
+      "id": "twinzy_twin_plush_2026",
+      "series": "TWINZY",
+      "collection": "5th FAN MEETING ALL IN, MIDZY",
+      "year": 2026,
+      "category": "Bag Charm",
+      "productName": "Plush Twin Ver.",
+      "productNameZh": "双子挂件娃",
+      "description": "五期 Fan Meeting「ALL IN, MIDZY」；新款造型挂饰娃娃",
+      "region": [
+        "KR"
+      ],
+      "members": [
+        {
+          "member": "Yeji",
+          "twinzyName": "KKengEE",
+          "filename": "twinzy_kkengee_picket_case_2024.png",
+          "image": "img/twinzy_kkengee_picket_case_2024.png"
+        },
+        {
+          "member": "Lia",
+          "twinzyName": "Li-Li",
+          "filename": "twinzy_lili_picket_case_2024.png",
+          "image": "img/twinzy_lili_picket_case_2024.png"
+        },
+        {
+          "member": "Ryujin",
+          "twinzyName": "RyuJJi",
+          "filename": "twinzy_ryujji_picket_case_2024.png",
+          "image": "img/twinzy_ryujji_picket_case_2024.png"
+        },
+        {
+          "member": "Chaeryeong",
+          "twinzyName": "RyeoWoo",
+          "filename": "twinzy_ryeowoo_picket_case_2024.png",
+          "image": "img/twinzy_ryeowoo_picket_case_2024.png"
+        },
+        {
+          "member": "Yuna",
+          "twinzyName": "NAong",
+          "filename": "twinzy_naong_picket_case_2024.png",
+          "image": "img/twinzy_naong_picket_case_2024.png"
+        }
+      ],
+      "status": "released",
+      "tags": [
+        "plush",
+        "bag charm",
+        "fanmeeting"
+      ],
+      "image": "img/twinzy_kkengee_picket_case_2024.png",
+      "release": "2026 年 8 月预售（11 月 18 日出货）",
+      "price": "约 25,000 – 28,000 韩元（海外平台 $28.99）",
+      "officialSource": "K PLACE",
+      "sourceUrl": "https://kplaceshop.com/products/itzy-twinzy-plush-twin-ver-all-in-midzy-5th-fan-meeting-official-md",
+      "imagePlaceholder": true
+    },
+    {
+      "id": "twinzy_hug_plush_2026",
+      "series": "TWINZY",
+      "collection": "5th FAN MEETING ALL IN, MIDZY",
+      "year": 2026,
+      "category": "Plush",
+      "productName": "Plush Hug Ver.",
+      "productNameZh": "应援棒抱抱娃",
+      "description": "五期 Fan Meeting「ALL IN, MIDZY」；可环抱套在官方应援灯环上的娃娃",
+      "region": [
+        "KR"
+      ],
+      "members": [
+        {
+          "member": "Yeji",
+          "twinzyName": "KKengEE",
+          "filename": "twinzy_kkengee_picket_case_2024.png",
+          "image": "img/twinzy_kkengee_picket_case_2024.png"
+        },
+        {
+          "member": "Lia",
+          "twinzyName": "Li-Li",
+          "filename": "twinzy_lili_picket_case_2024.png",
+          "image": "img/twinzy_lili_picket_case_2024.png"
+        },
+        {
+          "member": "Ryujin",
+          "twinzyName": "RyuJJi",
+          "filename": "twinzy_ryujji_picket_case_2024.png",
+          "image": "img/twinzy_ryujji_picket_case_2024.png"
+        },
+        {
+          "member": "Chaeryeong",
+          "twinzyName": "RyeoWoo",
+          "filename": "twinzy_ryeowoo_picket_case_2024.png",
+          "image": "img/twinzy_ryeowoo_picket_case_2024.png"
+        },
+        {
+          "member": "Yuna",
+          "twinzyName": "NAong",
+          "filename": "twinzy_naong_picket_case_2024.png",
+          "image": "img/twinzy_naong_picket_case_2024.png"
+        }
+      ],
+      "status": "released",
+      "tags": [
+        "plush",
+        "lightstick",
+        "fanmeeting"
+      ],
+      "image": "img/twinzy_kkengee_picket_case_2024.png",
+      "release": "2026 年 8 月预售（11 月 18 日出货）",
+      "price": "约 28,000 – 30,000 韩元（海外平台 $31.99）",
+      "officialSource": "KpopMerch",
+      "sourceUrl": "https://kpopmerch.com/products/itzy-twinzy-plush-hug-ver-all-in-midzy-md",
+      "imagePlaceholder": true
+    },
+    {
+      "id": "twinzy_voice_plush_2026",
+      "series": "TWINZY",
+      "collection": "5th FAN MEETING ALL IN, MIDZY",
+      "year": 2026,
+      "category": "Plush",
+      "productName": "Plush Voice Ver.",
+      "productNameZh": "语音发声娃娃",
+      "description": "五期 Fan Meeting「ALL IN, MIDZY」；约 13×20 cm，内置成员录制语音",
+      "region": [
+        "KR"
+      ],
+      "members": [
+        {
+          "member": "Yeji",
+          "twinzyName": "KKengEE",
+          "filename": "twinzy_kkengee_picket_case_2024.png",
+          "image": "img/twinzy_kkengee_picket_case_2024.png"
+        },
+        {
+          "member": "Lia",
+          "twinzyName": "Li-Li",
+          "filename": "twinzy_lili_picket_case_2024.png",
+          "image": "img/twinzy_lili_picket_case_2024.png"
+        },
+        {
+          "member": "Ryujin",
+          "twinzyName": "RyuJJi",
+          "filename": "twinzy_ryujji_picket_case_2024.png",
+          "image": "img/twinzy_ryujji_picket_case_2024.png"
+        },
+        {
+          "member": "Chaeryeong",
+          "twinzyName": "RyeoWoo",
+          "filename": "twinzy_ryeowoo_picket_case_2024.png",
+          "image": "img/twinzy_ryeowoo_picket_case_2024.png"
+        },
+        {
+          "member": "Yuna",
+          "twinzyName": "NAong",
+          "filename": "twinzy_naong_picket_case_2024.png",
+          "image": "img/twinzy_naong_picket_case_2024.png"
+        }
+      ],
+      "status": "released",
+      "tags": [
+        "plush",
+        "voice",
+        "fanmeeting"
+      ],
+      "image": "img/twinzy_kkengee_picket_case_2024.png",
+      "size": "约 13×20 cm",
+      "release": "2026 年 8 月预售（11 月 18 日出货）",
+      "price": "约 32,000 – 35,000 韩元（海外平台 $36.99）",
+      "officialSource": "Choice Music",
+      "sourceUrl": "https://choicemusicla.com/products/itzy-all-in-midzy-official-merchandise-twinzy-plush-voice-ver",
+      "imagePlaceholder": true
     }
   ]
 }

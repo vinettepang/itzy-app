@@ -1,19 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
+import Lenis from 'lenis';
 import { UNSEEN_LETTERS, UNSEEN_MONOLITHS } from '@/pages/unseen/unseenWorldData';
 import {
   layoutMerchByLineForViewport,
   UNSEEN_OVERVIEW_SCALE,
 } from '@/pages/unseen/buildDollGallery';
 import { fetchDollGallery, getDollById } from '@/pages/unseen/fetchDollCatalog';
-import type { UnseenDoll, DollMerch } from '@/types/dollCatalog';
+import type { CatalogLineupSection, UnseenDoll, DollMerch } from '@/types/dollCatalog';
 import { useUnseenDrag } from '@/pages/unseen/useUnseenDrag';
 import './DollsPage.css';
-
-const GALLERY_SECTIONS = [
-  { key: 'twinzy', title: 'TWINZY', match: /twinzy/i },
-  { key: 'wdzy', title: 'WDZY', match: /wdzy/i },
-] as const;
 
 type Phase = 'loading' | 'gallery' | 'world';
 
@@ -31,11 +27,16 @@ export default function PvDollsPage() {
   const [detailMerch, setDetailMerch] = useState<DollMerch | null>(null);
   const [arranged, setArranged] = useState(false);
   const [dolls, setDolls] = useState<UnseenDoll[]>([]);
+  const [lineups, setLineups] = useState<CatalogLineupSection[]>([]);
+  const [activeSeries, setActiveSeries] = useState<string | null>(null);
+  const [indexHidden, setIndexHidden] = useState(false);
+  const [activeLineupId, setActiveLineupId] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const gateRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const transitionRef = useRef<gsap.core.Timeline | null>(null);
+  const lenisRef = useRef<Lenis | null>(null);
   const [worldSession, setWorldSession] = useState(0);
   const worldScaleRef = useRef(1);
   worldScaleRef.current = worldScale;
@@ -61,19 +62,27 @@ export default function PvDollsPage() {
     [arranged, overviewMode, selectedDoll, viewport.w, viewport.h],
   );
 
-  const gallerySections = useMemo(() => {
-    return GALLERY_SECTIONS.map((section) => ({
-      ...section,
-      dolls: dolls
-        .filter(
-          (doll) =>
-            section.match.test(doll.series) ||
-            section.match.test(doll.collection) ||
-            doll.id.startsWith(`${section.key}-`),
-        )
-        .slice(0, 5),
-    })).filter((section) => section.dolls.length > 0);
-  }, [dolls]);
+  const seriesList = useMemo(() => {
+    const groups = new Map<string, CatalogLineupSection[]>();
+    lineups.forEach((lineup) => {
+      const list = groups.get(lineup.series) ?? [];
+      list.push(lineup);
+      groups.set(lineup.series, list);
+    });
+    return [...groups].map(([series, items]) => {
+      const years = items.map((item) => item.year);
+      return {
+        series,
+        count: items.length,
+        minYear: Math.min(...years),
+        maxYear: Math.max(...years),
+        placeholders: items.filter((item) => item.imagePlaceholder).length,
+      };
+    });
+  }, [lineups]);
+  const currentSeries = activeSeries ?? seriesList[0]?.series ?? null;
+  const currentSeriesInfo = seriesList.find((s) => s.series === currentSeries);
+  const visibleLineups = lineups.filter((lineup) => lineup.series === currentSeries);
 
   useEffect(() => {
     document.documentElement.style.overflow = 'hidden';
@@ -111,6 +120,7 @@ export default function PvDollsPage() {
           return;
         }
         setDolls(res.data.dolls);
+        setLineups(res.data.lineups ?? []);
         setLoadError(null);
       })
       .catch((err: unknown) => {
@@ -141,36 +151,115 @@ export default function PvDollsPage() {
   useEffect(() => {
     if (phase !== 'gallery' || !gateRef.current) return;
 
-    const headings = gateRef.current.querySelectorAll('.unseen-gallery__heading');
-    const items = gateRef.current.querySelectorAll('.unseen-gallery__item');
-    if (!items.length) return;
-
-    if (headings.length) {
-      gsap.fromTo(
-        headings,
-        { y: 16, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.55,
-          ease: 'power3.out',
-          stagger: 0.12,
-        },
-      );
-    }
+    const rows = gateRef.current.querySelectorAll('.pvd-index__row');
+    if (!rows.length) return;
 
     gsap.fromTo(
-      items,
-      { y: 28, opacity: 0 },
+      rows,
+      { y: 12, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        duration: 0.75,
+        duration: 0.5,
         ease: 'power3.out',
-        stagger: 0.06,
+        stagger: 0.025,
       },
     );
-  }, [phase, gallerySections]);
+  }, [phase, lineups, currentSeries]);
+
+  useEffect(() => {
+    const gate = gateRef.current;
+    const content = gate?.firstElementChild as HTMLElement | null;
+    if (phase !== 'gallery' || !gate || !content) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const lenis = new Lenis({
+      wrapper: gate,
+      content,
+      duration: 1.2,
+      easing: (t: number) => 1 - Math.pow(1 - t, 3.25),
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.1,
+    });
+    lenisRef.current = lenis;
+
+    let raf = 0;
+    const tick = (ms: number) => {
+      lenis.raf(ms);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, [phase, lineups.length]);
+
+  useEffect(() => {
+    const gate = gateRef.current;
+    if (phase !== 'gallery' || !gate) return;
+
+    const index = gate.querySelector('.pvd-index');
+    const sections = gate.querySelectorAll('.pvd-lineup');
+    setIndexHidden(false);
+    setActiveLineupId(null);
+
+    const indexObserver = new IntersectionObserver(
+      ([entry]) => setIndexHidden(!entry.isIntersecting),
+      { root: gate },
+    );
+    if (index) indexObserver.observe(index);
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveLineupId(entry.target.id.replace('pvd-lineup-', ''));
+          }
+        });
+      },
+      { root: gate, rootMargin: '-10% 0px -85% 0px' },
+    );
+    sections.forEach((section) => sectionObserver.observe(section));
+
+    return () => {
+      indexObserver.disconnect();
+      sectionObserver.disconnect();
+    };
+  }, [phase, lineups, currentSeries]);
+
+  useEffect(() => {
+    const toc = gateRef.current?.querySelector<HTMLElement>('.pvd-side__toc');
+    const item = toc?.querySelector<HTMLElement>('.pvd-side__toc-item.is-active');
+    if (!toc || !item) return;
+    const top = item.offsetTop - toc.offsetTop;
+    if (top < toc.scrollTop || top + item.offsetHeight > toc.scrollTop + toc.clientHeight) {
+      toc.scrollTo({ top: top - toc.clientHeight / 2, behavior: 'smooth' });
+    }
+  }, [activeLineupId]);
+
+  function scrollToLineup(id: string) {
+    const target = document.getElementById(`pvd-lineup-${id}`);
+    if (!target) return;
+    if (lenisRef.current) {
+      lenisRef.current.resize();
+      lenisRef.current.scrollTo(target, { duration: 1.4 });
+    } else {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function selectSeries(series: string) {
+    setActiveSeries(series);
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      gateRef.current?.scrollTo({ top: 0 });
+    }
+  }
 
   function enterWorld(dollId: string) {
     if (phase !== 'gallery' || !gateRef.current || !worldRef.current) return;
@@ -299,7 +388,7 @@ export default function PvDollsPage() {
   const gateInteractive = phase === 'loading' || phase === 'gallery';
 
   return (
-    <div className="unseen-page">
+    <div className={`unseen-page ${phase === 'world' ? '' : 'unseen-page--light'}`}>
       <div
         className={`unseen-gate ${gateInteractive ? '' : 'unseen-gate--hidden'}`}
         ref={gateRef}
@@ -310,44 +399,150 @@ export default function PvDollsPage() {
         ) : loadError ? (
           <p className="unseen-gate__status">{loadError}</p>
         ) : (
-          <div className="unseen-gallery" aria-label="Doll collection">
-            {gallerySections.map((section) => (
-              <section
-                key={section.key}
-                className="unseen-gallery__section"
-                aria-labelledby={`unseen-gallery-${section.key}`}
+          <div className="pvd-catalog" aria-label="Doll collection">
+            <aside className="pvd-side">
+              <h1 className="pvd-side__title">{currentSeries ?? 'Index'}.</h1>
+              {currentSeriesInfo ? (
+                <p className="pvd-side__note">
+                  {currentSeriesInfo.series} · {currentSeriesInfo.count} products ·{' '}
+                  {currentSeriesInfo.minYear === currentSeriesInfo.maxYear
+                    ? currentSeriesInfo.minYear
+                    : `${currentSeriesInfo.minYear}–${currentSeriesInfo.maxYear}`}
+                  {currentSeriesInfo.placeholders
+                    ? ` · ${currentSeriesInfo.placeholders} 图片待替换`
+                    : ''}
+                </p>
+              ) : null}
+              <nav className="pvd-side__nav" aria-label="Series">
+                <span className="pvd-side__label">Series</span>
+                {seriesList.map((item, index) => (
+                  <button
+                    key={item.series}
+                    type="button"
+                    className={`pvd-side__link ${item.series === currentSeries ? 'is-active' : ''}`}
+                    aria-pressed={item.series === currentSeries}
+                    onClick={() => selectSeries(item.series)}
+                  >
+                    {index + 1}.{item.series}
+                    <sup>{item.count}</sup>
+                  </button>
+                ))}
+              </nav>
+              <nav
+                className={`pvd-side__toc ${indexHidden ? 'is-visible' : ''}`}
+                aria-label="Products"
+                aria-hidden={!indexHidden}
+                data-lenis-prevent
               >
-                <h2
-                  id={`unseen-gallery-${section.key}`}
-                  className="unseen-gallery__heading"
+                <span className="pvd-side__label">Products</span>
+                {visibleLineups.map((lineup) => (
+                  <button
+                    key={lineup.id}
+                    type="button"
+                    tabIndex={indexHidden ? 0 : -1}
+                    className={`pvd-side__toc-item ${lineup.id === activeLineupId ? 'is-active' : ''}`}
+                    onClick={() => scrollToLineup(lineup.id)}
+                  >
+                    <span className="pvd-side__toc-no">{lineup.seriesIndex.split('-').pop()}</span>
+                    <span className="pvd-side__toc-name">{lineup.productNameZh ?? lineup.productName}</span>
+                  </button>
+                ))}
+              </nav>
+            </aside>
+
+            <div className="pvd-main">
+            <nav className="pvd-index" aria-label="Product index">
+              {visibleLineups.map((lineup) => (
+                <button
+                  key={lineup.id}
+                  type="button"
+                  className="pvd-index__row"
+                  onClick={() => scrollToLineup(lineup.id)}
                 >
-                  {section.title}
-                </h2>
-                <div className="unseen-gallery__grid">
-                  {section.dolls.map((doll) => (
-                    <button
-                      key={doll.id}
-                      type="button"
-                      className="unseen-gallery__item"
-                      onClick={() => openDollDetail(doll)}
-                    >
-                      <img
-                        className="unseen-gallery__img"
-                        src={doll.src}
-                        alt={`${doll.characterName} ${doll.series}`}
-                        draggable={false}
-                      />
-                      <span className="unseen-gallery__label">
-                        {doll.characterName}
-                      </span>
-                      <span className="unseen-gallery__sub">
-                        {doll.name} · {doll.productName}
-                      </span>
-                    </button>
-                  ))}
+                  <span className="pvd-index__year">{lineup.year}</span>
+                  <span className="pvd-index__name">
+                    × {lineup.productNameZh ?? lineup.productName}
+                    {lineup.productNameZh ? null : <sup>®</sup>}
+                  </span>
+                  <span className="pvd-index__tag">
+                    {lineup.series} · {lineup.category}
+                    {lineup.imagePlaceholder ? ' · 图片待替换' : ''}
+                  </span>
+                  <span className="pvd-index__arrow" aria-hidden="true">
+                    ↓
+                  </span>
+                </button>
+              ))}
+            </nav>
+
+            {visibleLineups.map((lineup) => (
+              <section
+                key={lineup.id}
+                id={`pvd-lineup-${lineup.id}`}
+                className="pvd-lineup"
+                aria-labelledby={`pvd-lineup-title-${lineup.id}`}
+              >
+                <div className="pvd-lineup__meta">
+                  <span>{lineup.seriesIndex}</span>
+                  <span>{lineup.category}</span>
+                  <span>{lineup.collection}</span>
+                  <span>
+                    {lineup.line ?? ''} {lineup.year}
+                  </span>
+                </div>
+
+                <div className="pvd-lineup__body">
+                  <div className="pvd-lineup__intro">
+                    <h2 id={`pvd-lineup-title-${lineup.id}`} className="pvd-lineup__title">
+                      × {lineup.productNameZh ?? lineup.productName}
+                      {lineup.productNameZh ? null : <sup>®</sup>}
+                    </h2>
+                    <span className="pvd-lineup__series">+ {lineup.series}</span>
+                    <p className="pvd-lineup__desc">{lineup.officialSource}</p>
+                    {lineup.imagePlaceholder ? (
+                      <p className="pvd-lineup__placeholder">占位图 · 图片待替换</p>
+                    ) : null}
+                  </div>
+
+                  <div className="pvd-lineup__grid">
+                    {lineup.items.map((item) => (
+                      <button
+                        key={item.member}
+                        type="button"
+                        className="pvd-lineup__item"
+                        onClick={() => enterWorld(item.dollId)}
+                      >
+                        <span className="pvd-lineup__label">
+                          {item.characterName} · {item.member}
+                        </span>
+                        <span className={`pvd-lineup__media ${item.backSrc ? 'has-back' : ''}`}>
+                          {item.src ? (
+                            <img
+                              className="pvd-lineup__front"
+                              src={item.src}
+                              alt={`${item.characterName} ${lineup.productName}`}
+                              loading="lazy"
+                              draggable={false}
+                            />
+                          ) : null}
+                          {item.backSrc ? (
+                            <img
+                              className="pvd-lineup__back"
+                              src={item.backSrc}
+                              alt=""
+                              aria-hidden="true"
+                              loading="lazy"
+                              draggable={false}
+                            />
+                          ) : null}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </section>
             ))}
+            </div>
           </div>
         )}
       </div>
@@ -536,7 +731,7 @@ export default function PvDollsPage() {
         <span className="unseen-copy">©2026</span>
       ) : null}
 
-      {detailDoll ? (
+      {phase === 'world' && detailDoll ? (
         <div
           className="unseen-modal"
           role="dialog"
@@ -659,33 +854,18 @@ export default function PvDollsPage() {
               <p className="unseen-modal__desc">{detailDoll.description}</p>
             ) : null}
 
-            {phase === 'gallery' ? (
-              <button
-                type="button"
-                className="unseen-modal__action-btn"
-                onClick={() => {
-                  const id = detailDoll.id;
-                  setDetailDoll(null);
-                  setDetailMerch(null);
-                  enterWorld(id);
-                }}
-              >
-                进入 3D 玩偶世界 Explore in 3D →
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="unseen-modal__action-btn"
-                onClick={() => {
-                  const doll = detailDoll;
-                  setDetailDoll(null);
-                  setDetailMerch(null);
-                  focusDollFromOverview(doll);
-                }}
-              >
-                定位视角 Focus on Doll →
-              </button>
-            )}
+            <button
+              type="button"
+              className="unseen-modal__action-btn"
+              onClick={() => {
+                const doll = detailDoll;
+                setDetailDoll(null);
+                setDetailMerch(null);
+                focusDollFromOverview(doll);
+              }}
+            >
+              定位视角 Focus on Doll →
+            </button>
           </div>
         </div>
       ) : null}

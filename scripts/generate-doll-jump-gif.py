@@ -32,27 +32,20 @@ DOLL_SHEET_CANDIDATES = list(CURSOR_ASSETS.glob("*doll-f38a7d01*")) + [
     ASSETS / "twinzy-dolls-flat.png",
 ]
 
+_JAN = [
+    "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825737_01_1d85fc09-5b44-4dfb-88e1-30237c3f79f9.jpg?v=1754586069",
+    "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825744_01_d2e9871c-ef6c-40da-a35c-aefa2bbfd461.jpg?v=1754586072",
+    "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825751_01_a70af6f4-f0c4-4bf7-abfe-5551a77a3980.jpg?v=1754586074",
+    "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825768_01_1_92a03b6d-493f-48e9-a8e3-c46612e837eb.jpg?v=1754586077",
+    "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825775_01.jpg?v=1716522235",
+]
+
 CHARACTERS = [
-    {
-        "name": "KKengEE",
-        "url": "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825737_01_1d85fc09-5b44-4dfb-88e1-30237c3f79f9.jpg?v=1754586069",
-    },
-    {
-        "name": "Li-Li",
-        "url": "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825744_01_d2e9871c-ef6c-40da-a35c-aefa2bbfd461.jpg?v=1754586072",
-    },
-    {
-        "name": "RyuJJi",
-        "url": "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825751_01_a70af6f4-f0c4-4bf7-abfe-5551a77a3980.jpg?v=1754586074",
-    },
-    {
-        "name": "RyeoWoo",
-        "url": "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825768_01_1_92a03b6d-493f-48e9-a8e3-c46612e837eb.jpg?v=1754586077",
-    },
-    {
-        "name": "NAong",
-        "url": "https://cdn.shopify.com/s/files/1/0537/6835/6036/files/4570192825775_01.jpg?v=1716522235",
-    },
+    {"name": "KKengEE", "url": _JAN[0]},
+    {"name": "Li-Li", "url": _JAN[1]},
+    {"name": "RyuJJi", "url": _JAN[2]},
+    {"name": "RyeoWoo", "url": _JAN[3]},
+    {"name": "NAong", "url": _JAN[4]},
 ]
 
 GLOW_BANDS = [

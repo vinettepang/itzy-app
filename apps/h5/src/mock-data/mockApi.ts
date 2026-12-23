@@ -1,7 +1,7 @@
 import albumLocalDemo from './album-local-demo.json';
 import schedulesTemplate from './schedules.json';
 import catalogJson from '@/data/wdzy_twinzy_catalog.json';
-import { buildDollGallery } from '@/pages/unseen/buildDollGallery';
+import { buildDollGallery, buildProductLineups } from '@/pages/unseen/buildDollGallery';
 import type { DollCatalog } from '@/types/dollCatalog';
 
 type JsonSchedule = (typeof schedulesTemplate)[number];
@@ -106,6 +106,7 @@ export function tryMockApiResponse(url: string, method: string): { code: number;
       data: {
         meta: catalog.meta,
         dolls: buildDollGallery(catalog),
+        lineups: buildProductLineups(catalog),
       },
       message: 'ok',
     };
